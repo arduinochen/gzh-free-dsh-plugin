@@ -2214,6 +2214,11 @@ window.__ModuleLoader__.load({
 .mr-score span{font-size:11px;opacity:.85;line-height:1.2}
 .mr-score[data-tone="warm"]{background:var(--mr-warn-bg);color:var(--mr-warn)}
 .mr-score[data-tone="low"]{background:var(--mr-subtle);color:var(--mr-text-3)}
+.mr-scorechip{flex:none;display:inline-flex;align-items:baseline;gap:1px;padding:3px 8px;border-radius:var(--mr-r-sm);background:var(--mr-ok-bg);color:var(--mr-brand-strong);font-variant-numeric:tabular-nums}
+.mr-scorechip b{font-size:14px;font-weight:700;line-height:1}
+.mr-scorechip span{font-size:11px;opacity:.85}
+.mr-scorechip[data-tone="warm"]{background:var(--mr-warn-bg);color:var(--mr-warn)}
+.mr-scorechip[data-tone="low"]{background:var(--mr-subtle);color:var(--mr-text-3)}
 .mr-split{display:flex;gap:var(--mr-s4);align-items:flex-start}
 .mr-pane{flex:1;min-width:0}
 .mr-pane.side{flex:none;width:320px}
@@ -2607,8 +2612,13 @@ window.__ModuleLoader__.load({
 
       /* 从「发现」发起：写这篇 —— 选题与栏目在此一次性设定 */
       const startArticle = (item, columnId) => run('生成草稿', async () => {
-        const topic = state.topics.find((row) => row.itemId === item.id)
-        if (!topic) throw new Error('这条素材还没进入选题池：先在「全部素材」里换一条，或等下一轮采集后自动评分')
+        /* 不再用入池线卡入口：没进选题池的素材，先按需建一条选题再写 */
+        let topic = state.topics.find((row) => row.itemId === item.id)
+        if (!topic) {
+          const created = await api('/topic', { action: 'create', itemId: item.id })
+          applyState(created.state)
+          topic = created.topic
+        }
         const col = columnId || state.columns[0].id
         const data = await api('/draft', { topicId: topic.id, column: col, theme: prefs.theme || 'moyu-green' })
         applyState(data.state)
@@ -2887,41 +2897,35 @@ window.__ModuleLoader__.load({
           if (!query) return true
           return (item.title + ' ' + (item.titleCn || '') + ' ' + (item.summary || '') + ' ' + (item.summaryCn || '') + ' ' + (item.tags || []).join(' ')).toLowerCase().includes(query)
         }
-        const topicOf = (item) => state.topics.find((row) => row.itemId === item.id) || null
         /* 精选从素材里取（不只是选题池），否则新闻/产业源永远进不了首页。
            门槛用漏斗里的「评分 ≥60」；来源上限 3 条，素材不够不硬凑。 */
         const curatedPool = state.items
           .filter((item) => matches(item) && (item.score || 0) >= 60)
           .sort((a, b) => (b.score || 0) - (a.score || 0))
-        /* 先给「能直接写」的（已进选题池），再给只读线索；两块各自守同源上限 3 条 */
-        const inPool = (item) => state.topics.some((topic) => topic.itemId === item.id)
-        const capPerSource = (pool, limit) => {
-          const perSource = {}
-          const out = []
-          for (const item of pool) {
-            const key = item.sourceName || item.sourceId || item.url || '未知来源'
-            const used = perSource[key] || 0
-            if (used >= 3) continue
-            perSource[key] = used + 1
-            out.push(item)
-            if (out.length >= limit) break
-          }
-          return out
+        /* 同源上限 3 条；所有素材都能直接写 */
+        const perSource = {}
+        const pickedItems = []
+        for (const item of curatedPool) {
+          const key = item.sourceName || item.sourceId || item.url || '未知来源'
+          const used = perSource[key] || 0
+          if (used >= 3) continue
+          perSource[key] = used + 1
+          pickedItems.push(item)
+          if (pickedItems.length >= 40) break
         }
-        const writableItems = capPerSource(curatedPool.filter(inPool), 40)
-        const leadItems = capPerSource(curatedPool.filter((item) => !inPool(item)), 12)
-        const pickedItems = writableItems.concat(leadItems)
         const allItems = state.items.filter(matches).slice(0, 200)
         const items = discoverMode === 'picked' ? pickedItems : allItems
         const keywordTop = showAllKeywords ? state.keywords : state.keywords.slice(0, 12)
 
         const card = (item) => {
-          const topic = topicOf(item)
           const picking = createFor === item.id
-          const reason = topic
-            ? (topic.note || '综合评分靠前')
-            : '线索：评分未达入池线，可在「设置 → 评分配置」下调阈值后入池再写'
+          const reason = (item.reasons || []).join(' · ') || '综合评分靠前'
+          const score = Math.round(item.score || 0)
           return h('div', { key: item.id, className: 'mr-row' },
+            h('div', {
+              className: 'mr-scorechip', 'data-tone': scoreTone(item.score),
+              title: '选题综合评分（不是医学证据质量）',
+            }, h('b', null, item.score ? score : '—'), h('span', null, '分')),
             h('div', { className: 'mr-row-main' },
               h('div', { className: 'mr-row-title clamp2', title: item.titleCn || item.title }, item.titleCn || item.title),
               h('div', { className: 'mr-note', style: { marginTop: 4 } }, reason),
@@ -2952,19 +2956,15 @@ window.__ModuleLoader__.load({
                 : null,
             ),
             h('div', { style: { flex: 'none' } },
-              topic
-                ? h('button', {
-                  className: 'mr-btn primary', type: 'button', disabled: Boolean(busy),
-                  'aria-expanded': String(picking),
-                  onClick: () => {
-                    if (picking) { setCreateFor(''); return }
-                    setCreateFor(item.id)
-                    setCreateColumn(prefs.column || state.columns[0].id)
-                  },
-                }, picking ? '收起' : '写这篇')
-                : (item.url
-                  ? h('a', { className: 'mr-btn', href: item.url, target: '_blank', rel: 'noreferrer' }, '打开原文')
-                  : h('span', { className: 'mr-note' }, '暂无链接')),
+              h('button', {
+                className: 'mr-btn primary', type: 'button', disabled: Boolean(busy),
+                'aria-expanded': String(picking),
+                onClick: () => {
+                  if (picking) { setCreateFor(''); return }
+                  setCreateFor(item.id)
+                  setCreateColumn(prefs.column || state.columns[0].id)
+                },
+              }, picking ? '收起' : '写这篇'),
             ),
           )
         }
@@ -3001,17 +3001,7 @@ window.__ModuleLoader__.load({
                 ? h('button', { className: 'mr-btn mini', type: 'button', onClick: () => setDiscoverMode('all') }, '切到全部素材')
                 : h('button', { className: 'mr-btn mini', type: 'button', onClick: () => { setFeedQuery(''); setFeedCat('all') } }, '清除筛选'),
             )
-            : discoverMode === 'picked'
-              ? h('div', null,
-                writableItems.length ? h('div', { className: 'mr-list' }, writableItems.map(card)) : null,
-                leadItems.length
-                  ? h('div', { className: 'mr-h', style: { marginTop: 'var(--mr-s4)' } },
-                    h('h3', null, '其他线索'),
-                    h('span', { className: 'mr-note' }, '暂不可直接写，可打开原文'))
-                  : null,
-                leadItems.length ? h('div', { className: 'mr-list' }, leadItems.map(card)) : null,
-              )
-              : h('div', { className: 'mr-list' }, items.map(card)),
+            : h('div', { className: 'mr-list' }, items.map(card)),
           h('div', { className: 'mr-card', style: { marginTop: 'var(--mr-s4)' } },
             h('div', { className: 'mr-h' },
               h('h4', { style: { margin: 0 } }, '选题线索'),

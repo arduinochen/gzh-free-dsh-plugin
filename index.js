@@ -251,6 +251,28 @@ export function apply(ctx, userConfig) {
               for (const key of Object.keys(next)) next[key] = Math.max(0, Number(next[key]) || 0)
               store.state.meta.weights = next
               scoreAll(store)
+            } else if (action === 'create') {
+              /* 从「发现」直接写这篇：素材还没进选题池时按需建一条选题（字段与自动入池一致） */
+              const item = store.state.items.find((row) => row.id === body.itemId)
+              if (!item) throw new Error('素材不存在')
+              let created = store.topicByItem(item.id)
+              if (!created) {
+                created = store.addTopic({
+                  itemId: item.id,
+                  eventId: item.eventId,
+                  title: item.title,
+                  category: item.category,
+                  source: item.sourceName,
+                  url: item.url,
+                  score: item.score,
+                  breakdown: item.breakdown,
+                  note: (item.reasons || []).join(' · '),
+                })
+                item.state = 'topic'
+              }
+              await store.saveNow()
+              sendJson(res, 200, { ok: true, topic: created, state: statePayload() })
+              return
             } else {
               const topic = store.state.topics.find((row) => row.id === body.id)
               if (!topic) throw new Error('选题不存在')

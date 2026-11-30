@@ -169,7 +169,7 @@ Host 半部通过 `ctx.tools.register` 暴露工具，Agent 可以直接完成�
 1. **新闻用来发现选题，关键结论回原始资料核实。** 大学新闻稿也不能代替论文。
 2. **同一成果合并展示。** 论文、大学报道、媒体报道作为同一选题的多个来源（事件聚合按术语重叠合并，素材保留各自来源）。
 3. **区分新发布与新采集。** 素材卡显示「发表 X」；来源没有单条发布时间（如 NIBIB 的 RSS 只有整站 `lastBuildDate`）时显示「发表时间未知」，不把今天抓到当成今天发布。
-4. **精选做来源多样性。** 同一来源最多 3 条，素材不够不硬凑。精选从**素材池**按评分取（≥60），新闻源才进得了首页；评分未达入池线（`topicThreshold`）的素材只给「打开原文」，不假装可写。
+4. **精选做来源多样性。** 同一来源最多 3 条，素材不够不硬凑。精选从**素材池**按评分取（≥60），新闻源才进得了首页；分数只用于排序，**所有素材都可直接写**——素材未入选题池时，`topic` 接口的 `create` 动作会按需建一条（字段与自动入池一致）。
 
 > 接入前逐个实测：MIT News、NIBIB、Fierce Healthcare 的 RSS 可用，能解析标题 / 日期 / 摘要；NMPA 返回 412、CMDE 返回 202 挑战页、FDA 列表页新旧地址都 404，这三条已停用并在 `note` 里写明原因。npj Digital Medicine 的 RSS 可解析（RDF 格式），默认停用，启用前应先做 DOI 去重。
 
@@ -198,7 +198,7 @@ Host 半部通过 `ctx.tools.register` 暴露工具，Agent 可以直接完成�
 
 - 数据文件：`$DSH_HOME/gzh-radar/radar.json`（原子写入、去抖 500ms）
 - 表：`sources`、`items`、`events`、`topics`、`research`、`drafts`、`metrics`、**`reviews`**、`keywords`
-- Host API（面板使用）：`state`、`collect`、`source`、`topic`、`research`、`research/view`、`draft`、`draft/save`、`draft/status`、`metrics`、**`review`**
+- Host API（面板使用）：`state`、`collect`、`source`、`topic`（含 `create`：为任意素材按需建选题）、`research`、`research/view`、`draft`、`draft/save`、`draft/status`、`metrics`、**`review`**
 
 ## 九、配置
 

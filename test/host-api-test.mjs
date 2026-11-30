@@ -133,6 +133,18 @@ check('写入运营数据', metrics.status === 200 && metrics.data.state.metrics
 const weights = await call('POST', '/api/topic', { action: 'weights', weights: { reach: 30, innovation: 25, credibility: 25, freshness: 10, fit: 5, differentiation: 5 } })
 check('更新权重并重算', weights.status === 200 && weights.data.state.weights.reach === 30)
 
+// 任意素材都能开始写：按需建选题（已有则复用），重复调用不重复建
+const st = await call('GET', '/api/state')
+const anyItem = st.data.state.items[0]
+const beforeTopic = st.data.state.topics.find((tp) => tp.itemId === anyItem.id) || null
+const madeTopic = await call('POST', '/api/topic', { action: 'create', itemId: anyItem.id })
+check('按需建选题接口可用', madeTopic.status === 200 && Boolean(madeTopic.data.topic) && madeTopic.data.topic.itemId === anyItem.id)
+check('已有选题时复用不重复建', !beforeTopic || madeTopic.data.topic.id === beforeTopic.id)
+const madeAgain = await call('POST', '/api/topic', { action: 'create', itemId: anyItem.id })
+check('重复调用返回同一条选题', madeAgain.data.topic.id === madeTopic.data.topic.id)
+const missingItem = await call('POST', '/api/topic', { action: 'create', itemId: 'nope' })
+check('不存在的素材被拒绝', missingItem.data.ok === false && /素材不存在/.test(missingItem.data.error))
+
 const bad = await call('POST', '/api/topic', { action: 'select', id: 'nope' })
 check('错误返回 ok:false', bad.data.ok === false && /选题不存在/.test(bad.data.error))
 

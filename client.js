@@ -2893,16 +2893,24 @@ window.__ModuleLoader__.load({
         const curatedPool = state.items
           .filter((item) => matches(item) && (item.score || 0) >= 60)
           .sort((a, b) => (b.score || 0) - (a.score || 0))
-        const perSource = {}
-        const pickedItems = []
-        for (const item of curatedPool) {
-          const key = item.sourceName || item.sourceId || item.url || '未知来源'
-          const used = perSource[key] || 0
-          if (used >= 3) continue
-          perSource[key] = used + 1
-          pickedItems.push(item)
-          if (pickedItems.length >= 40) break
+        /* 先给「能直接写」的（已进选题池），再给只读线索；两块各自守同源上限 3 条 */
+        const inPool = (item) => state.topics.some((topic) => topic.itemId === item.id)
+        const capPerSource = (pool, limit) => {
+          const perSource = {}
+          const out = []
+          for (const item of pool) {
+            const key = item.sourceName || item.sourceId || item.url || '未知来源'
+            const used = perSource[key] || 0
+            if (used >= 3) continue
+            perSource[key] = used + 1
+            out.push(item)
+            if (out.length >= limit) break
+          }
+          return out
         }
+        const writableItems = capPerSource(curatedPool.filter(inPool), 40)
+        const leadItems = capPerSource(curatedPool.filter((item) => !inPool(item)), 12)
+        const pickedItems = writableItems.concat(leadItems)
         const allItems = state.items.filter(matches).slice(0, 200)
         const items = discoverMode === 'picked' ? pickedItems : allItems
         const keywordTop = showAllKeywords ? state.keywords : state.keywords.slice(0, 12)
@@ -2993,7 +3001,17 @@ window.__ModuleLoader__.load({
                 ? h('button', { className: 'mr-btn mini', type: 'button', onClick: () => setDiscoverMode('all') }, '切到全部素材')
                 : h('button', { className: 'mr-btn mini', type: 'button', onClick: () => { setFeedQuery(''); setFeedCat('all') } }, '清除筛选'),
             )
-            : h('div', { className: 'mr-list' }, items.map(card)),
+            : discoverMode === 'picked'
+              ? h('div', null,
+                writableItems.length ? h('div', { className: 'mr-list' }, writableItems.map(card)) : null,
+                leadItems.length
+                  ? h('div', { className: 'mr-h', style: { marginTop: 'var(--mr-s4)' } },
+                    h('h3', null, '其他线索'),
+                    h('span', { className: 'mr-note' }, '暂不可直接写，可打开原文'))
+                  : null,
+                leadItems.length ? h('div', { className: 'mr-list' }, leadItems.map(card)) : null,
+              )
+              : h('div', { className: 'mr-list' }, items.map(card)),
           h('div', { className: 'mr-card', style: { marginTop: 'var(--mr-s4)' } },
             h('div', { className: 'mr-h' },
               h('h4', { style: { margin: 0 } }, '选题线索'),

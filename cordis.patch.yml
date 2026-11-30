@@ -1,0 +1,3 @@
+- insert:
+    - id: medtech-radar
+      name: '@local/dsh-medtech-radar'

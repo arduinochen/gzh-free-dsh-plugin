@@ -1,0 +1,55 @@
+{
+  "name": "@local/dsh-medtech-radar",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "MedTech Radar · 医疗×AI×科技公众号推文助手：信源采集 → 事件聚合 → 选题评分 → 深度调研 → 文章排版",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "test/*.mjs"
+  ],
+  "scripts": {
+    "test": "node test/render-test.mjs && node test/host-api-test.mjs && node test/tools-test.mjs",
+    "test:client": "node test/render-test.mjs",
+    "test:host": "node test/host-api-test.mjs",
+    "test:tools": "node test/tools-test.mjs",
+    "test:collect": "node test/host-test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arduinochen/gzh-free-dsh-plugin.git"
+  },
+  "homepage": "https://github.com/arduinochen/gzh-free-dsh-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/arduinochen/gzh-free-dsh-plugin/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "medtech",
+    "healthcare-ai",
+    "wechat",
+    "content-automation"
+  ]
+}

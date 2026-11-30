@@ -128,7 +128,8 @@ window.__ModuleLoader__.load({
       for (const [pattern, label] of EN_KEYWORDS) {
         if (pattern.test(text)) return label
       }
-      return 'PART'
+      // 没有匹配的类型就不输出标签：主题里原先默认写 'PART'，会在每节重复出现
+      return ''
     }
 
     /* ============================================================
@@ -184,7 +185,9 @@ window.__ModuleLoader__.load({
             continue
           }
           if (level === 2) {
-            const section = { title: text, en: englishLabel(text), enOverride: '', blocks: [] }
+            // 主题已渲染 01/PART 编号，正文标题若自带「一｜」会重复，先剥掉
+            const cleanText = text.replace(/^[一二三四五六七八九十百]+\s*[、.．·｜|:：)）]\s*/, '')
+            const section = { title: cleanText || text, en: englishLabel(cleanText || text), enOverride: '', blocks: [] }
             doc.sections.push(section)
             bucket = section.blocks
             i += 1
@@ -519,7 +522,7 @@ window.__ModuleLoader__.load({
           leaf(last ? '∞' : pad2(num)) +
           '</p>' +
           '<p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">' +
-          leaf(last ? 'LAST' : 'PART') +
+          leaf(last ? 'LAST' : '') +
           '</p>' +
           '</section>' +
           '<span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;">' +

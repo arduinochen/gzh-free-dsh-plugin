@@ -121,7 +121,7 @@ const richResult = api.renderArticle(rich, { theme: 'moyu-green' })
 check('表格渲染', richResult.html.includes('<table'))
 check('代码块渲染', richResult.html.includes('const a = 1'))
 check('图片渲染', richResult.html.includes('<img src="https://example.com/a.png"'))
-check('章节自动编号', richResult.html.includes('PART') && richResult.html.includes('LAST'))
+check('章节自动编号', /leaf="">0\d</.test(richResult.html) && richResult.html.includes('LAST'))
 
 const checks = api.reviewChecks('## 标题\n\n【待补：数据】\n\n- [Nature](https://nature.com)', api.renderArticle('## 标题', { theme: 'moyu-green' }).html)
 check('审核清单 6 项', checks.length === 6)
@@ -148,6 +148,37 @@ const fakeCtx = {
 module.apply(fakeCtx)
 check('注册侧栏入口', registered.some((row) => row.name === 'sidebar.panellist' && row.id === 'radar'))
 check('注册主面板', registered.some((row) => row.name === 'main' && row.key === 'radar'))
+
+// 回归：链接转换 / 条数不含结尾 / 不重复 PART / 标题自带序号去重
+const regress = [
+  '# 2026.11.30 速看：测试',
+  '',
+  '> 导语一句。',
+  '',
+  '## 一｜第一条新闻',
+  '',
+  '正文里有链接：[PubMed](https://pubmed.ncbi.nlm.nih.gov/43099799/)。',
+  '',
+  '## 二｜第二条新闻',
+  '',
+  '正文二。',
+  '',
+  '## 写在最后',
+  '',
+  '收尾。',
+  '',
+  '### 参考来源',
+  '',
+  '- [PubMed](https://pubmed.ncbi.nlm.nih.gov/43099892/)',
+].join('\n')
+
+const daily = api.renderArticle(regress, { theme: 'daily-brief' })
+check('链接转成 <a>', /<a href="https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/43099799\/"/.test(daily.html))
+check('正文不残留 markdown 链接', !daily.html.includes('[PubMed]('))
+check('条数按正文条目计（2 条）', daily.html.includes('2 条'), daily.html.match(/\d+ 字 · [^<]*条/)?.[0])
+const moyu = api.renderArticle(regress, { theme: 'moyu-green' })
+check('不重复渲染 PART 标签', !moyu.html.includes('>PART<') || (moyu.html.match(/>PART</g) || []).length <= 1)
+check('标题自带序号被剥掉', moyu.html.includes('第一条新闻') && !moyu.html.includes('一｜第一条新闻'))
 
 console.log(failures === 0 ? '\nALL CHECKS PASSED' : '\n' + failures + ' CHECK(S) FAILED')
 if (failures > 0) process.exit(1)

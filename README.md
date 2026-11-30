@@ -38,7 +38,7 @@ ln -s "$(pwd)/dsh-medtech-radar" ~/.dsh/profiles/desktop/node_modules/@local/dsh
 
 | 入口 | 承载 | 默认展示 |
 | --- | --- | --- |
-| **发现** | 资讯 + 选题 + 雷达 | 精选（可切「全部素材」），卡片只有标题、推荐理由、来源时间和一个「写这篇」 |
+| **发现** | 资讯 + 选题 + 雷达 | 精选（素材池评分 ≥60、同源最多 3 条，可切「全部素材」），卡片只有标题、推荐理由、来源时间和一个动作 |
 | **我的文章** | 文章列表 + 资料准备 + 写作 + 检查 + 人工确认 + 排版导出 | 进行中的文章，每篇只显示一个当前阶段和一个下一步 |
 | **设置** | 信源 + 评分配置 + 采集记录 | 运营数据作为次级入口折叠在最后 |
 
@@ -151,15 +151,24 @@ Host 半部通过 `ctx.tools.register` 暴露工具，Agent 可以直接完成�
 - 禁止清单：假设已通过、滥用 bash 改数据、编造数据/来源、预印本当定论、批量送审；
 - 汇报模板：候选清单、调研摘要、成稿说明、收尾。
 
-## 五、信源（内置 23 条，默认启用 19 条；FDA 网页已停用，官方数据走 openFDA）
+## 五、信源（内置 28 条，默认启用 23 条）
 
-- **论文/预印本**：Nature Medicine、Nature BME、Lancet Digital Health、Science News、PubMed（2 组检索）、Europe PMC、bioRxiv、arXiv
-- **海外媒体**：MIT Technology Review、TechCrunch、STAT News、MedTech Dive
-- **企业与机构**：Google Research、DeepMind、NVIDIA、Microsoft Research
-- **监管/临床**：FDA AI 医疗器械清单（网页变化监控）、ClinicalTrials.gov、openFDA、NMPA
-- **开源社区**：Hacker News、GitHub 医疗 AI
+| 组 | 信源 |
+| --- | --- |
+| 论文 / 预印本 | Nature Medicine、Nature Biomedical Engineering、Lancet Digital Health、Science News、PubMed（2 组检索）、Europe PMC、bioRxiv、arXiv、npj Digital Medicine（默认停用，避免与 PubMed 重复） |
+| 海外媒体 | MIT Technology Review、TechCrunch、STAT News、MedTech Dive、**Fierce Healthcare**（新增：医院与数字医疗落地） |
+| 高校 / 机构 | **MIT News · 医疗器械**（新增）、**NIH NIBIB · Newsroom**（新增）、Google Research、DeepMind、NVIDIA、Microsoft Research |
+| 监管 / 临床 | FDA AI 器械清单（网页已 404，停用）、openFDA 510(k)、ClinicalTrials.gov、**NMPA**（412 反爬，停用）、**CMDE**（202 挑战页，停用） |
+| 开源社区 | Hacker News、GitHub 医疗 AI |
 
-ClinicalTrials.gov / openFDA 在当前网络下 TLS 受限，默认停用；NMPA 反爬较严，默认停用。
+### 信源接入规则（四条）
+
+1. **新闻用来发现选题，关键结论回原始资料核实。** 大学新闻稿也不能代替论文。
+2. **同一成果合并展示。** 论文、大学报道、媒体报道作为同一选题的多个来源（事件聚合按术语重叠合并，素材保留各自来源）。
+3. **区分新发布与新采集。** 素材卡显示「发表 X」；来源没有单条发布时间（如 NIBIB 的 RSS 只有整站 `lastBuildDate`）时显示「发表时间未知」，不把今天抓到当成今天发布。
+4. **精选做来源多样性。** 同一来源最多 3 条，素材不够不硬凑。精选从**素材池**按评分取（≥60），新闻源才进得了首页；评分未达入池线（`topicThreshold`）的素材只给「打开原文」，不假装可写。
+
+> 接入前逐个实测：MIT News、NIBIB、Fierce Healthcare 的 RSS 可用，能解析标题 / 日期 / 摘要；NMPA 返回 412、CMDE 返回 202 挑战页、FDA 列表页新旧地址都 404，这三条已停用并在 `note` 里写明原因。npj Digital Medicine 的 RSS 可解析（RDF 格式），默认停用，启用前应先做 DOI 去重。
 
 ## 六、机制与取舍
 

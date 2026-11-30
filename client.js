@@ -2888,13 +2888,21 @@ window.__ModuleLoader__.load({
           return (item.title + ' ' + (item.titleCn || '') + ' ' + (item.summary || '') + ' ' + (item.summaryCn || '') + ' ' + (item.tags || []).join(' ')).toLowerCase().includes(query)
         }
         const topicOf = (item) => state.topics.find((row) => row.itemId === item.id) || null
-        const pickedItems = state.topics
-          .filter((topic) => topic.status === 'candidate' || topic.status === 'selected' || topic.status === 'writing')
-          .map((topic) => ({ topic, item: state.items.find((row) => row.id === topic.itemId) }))
-          .filter((row) => row.item && matches(row.item))
-          .sort((a, b) => (b.topic.score || 0) - (a.topic.score || 0))
-          .slice(0, 40)
-          .map((row) => row.item)
+        /* 精选从素材里取（不只是选题池），否则新闻/产业源永远进不了首页。
+           门槛用漏斗里的「评分 ≥60」；来源上限 3 条，素材不够不硬凑。 */
+        const curatedPool = state.items
+          .filter((item) => matches(item) && (item.score || 0) >= 60)
+          .sort((a, b) => (b.score || 0) - (a.score || 0))
+        const perSource = {}
+        const pickedItems = []
+        for (const item of curatedPool) {
+          const key = item.sourceName || item.sourceId || item.url || '未知来源'
+          const used = perSource[key] || 0
+          if (used >= 3) continue
+          perSource[key] = used + 1
+          pickedItems.push(item)
+          if (pickedItems.length >= 40) break
+        }
         const allItems = state.items.filter(matches).slice(0, 200)
         const items = discoverMode === 'picked' ? pickedItems : allItems
         const keywordTop = showAllKeywords ? state.keywords : state.keywords.slice(0, 12)
@@ -2904,7 +2912,7 @@ window.__ModuleLoader__.load({
           const picking = createFor === item.id
           const reason = topic
             ? (topic.note || '综合评分靠前')
-            : '未进入选题池，暂不可直接写'
+            : '线索：评分未达入池线，可在「设置 → 评分配置」下调阈值后入池再写'
           return h('div', { key: item.id, className: 'mr-row' },
             h('div', { className: 'mr-row-main' },
               h('div', { className: 'mr-row-title clamp2', title: item.titleCn || item.title }, item.titleCn || item.title),
@@ -2912,7 +2920,12 @@ window.__ModuleLoader__.load({
               h('div', { className: 'mr-row-meta' },
                 h('span', { style: { color: categoryColor(item.category) } }, categoryName(item.category)),
                 h('span', null, item.sourceName || '—'),
-                item.publishedAt ? h('span', null, relTime(item.publishedAt)) : null,
+                item.publishedAt
+                  ? h('span', null, '发表 ' + relTime(item.publishedAt))
+                  : h('span', { title: '该来源没有提供发布时间，只有入库时间' }, '发表时间未知'),
+                item.publishedAt && (Date.now() - new Date(item.publishedAt).getTime()) < 48 * 3600 * 1000
+                  ? h('span', { className: 'mr-status', 'data-s': 'published' }, '新')
+                  : null,
               ),
               picking
                 ? h('div', { className: 'mr-filters', style: { margin: '8px 0 0' } },
@@ -2941,13 +2954,15 @@ window.__ModuleLoader__.load({
                     setCreateColumn(prefs.column || state.columns[0].id)
                   },
                 }, picking ? '收起' : '写这篇')
-                : h('span', { className: 'mr-note', style: { maxWidth: 88, textAlign: 'right' } }, '暂不可写'),
+                : (item.url
+                  ? h('a', { className: 'mr-btn', href: item.url, target: '_blank', rel: 'noreferrer' }, '打开原文')
+                  : h('span', { className: 'mr-note' }, '暂无链接')),
             ),
           )
         }
 
         return h('div', null,
-          pageHead('发现', '默认看精选；材料不够再切到全部素材。'),
+          pageHead('发现', '默认看精选；同一来源最多 3 条，素材不够不硬凑，需要更多再切到全部素材。'),
           h('div', { className: 'mr-filters' },
             h('div', { className: 'mr-chips' },
               h('button', { type: 'button', className: 'mr-chip', 'data-on': String(discoverMode === 'picked'), onClick: () => setDiscoverMode('picked') }, '精选 ' + pickedItems.length),
@@ -2973,7 +2988,7 @@ window.__ModuleLoader__.load({
           ),
           items.length === 0
             ? h('div', { className: 'mr-empty' },
-              h('b', null, discoverMode === 'picked' ? '精选里暂时没有可写的素材' : '没有符合条件的素材'),
+              h('b', null, discoverMode === 'picked' ? '精选里暂时没有素材' : '没有符合条件的素材'),
               discoverMode === 'picked'
                 ? h('button', { className: 'mr-btn mini', type: 'button', onClick: () => setDiscoverMode('all') }, '切到全部素材')
                 : h('button', { className: 'mr-btn mini', type: 'button', onClick: () => { setFeedQuery(''); setFeedCat('all') } }, '清除筛选'),

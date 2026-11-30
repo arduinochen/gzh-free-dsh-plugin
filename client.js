@@ -75,6 +75,15 @@ window.__ModuleLoader__.load({
         return '\u0002' + (codes.length - 1) + '\u0002'
       })
 
+      // Protect links from emphasis parsing; never emit active non-HTTP URLs.
+      const links = []
+      text = text.replace(/\[([^\]\n]+)\]\(((?:[^\s()]|\([^\s()]*\))+)\)/g, (_m, label, url) => {
+        const safe = /^https?:\/\//i.test(url)
+        const href = url.replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+        links.push(safe ? '<a href="' + href + '" style="color:inherit;text-decoration:underline;word-break:break-all;">' + label + '</a>' : label)
+        return '\u0003' + (links.length - 1) + '\u0003'
+      })
+
       text = text.replace(/\*\*([^*]+)\*\*/g, (_m, inner) => T.bold(inner))
       text = text.replace(/==([^=\n]+)==/g, (_m, inner) => T.hl(inner))
       text = text.replace(/~~([^~\n]+)~~/g, (_m, inner) => T.mark(inner))
@@ -82,6 +91,7 @@ window.__ModuleLoader__.load({
 
       text = text.replace(/\u0002(\d+)\u0002/g, (_m, i) => T.codeTag(codes[Number(i)] || ''))
       text = text.replace(/\u0001(\d+)\u0001/g, (_m, i) => T.underline(escapeHtml(underTags[Number(i)] || '')))
+      text = text.replace(/\u0003(\d+)\u0003/g, (_m, i) => links[Number(i)] || '')
       return wrapLeaf(text)
     }
 
@@ -520,7 +530,7 @@ window.__ModuleLoader__.load({
           inline(title, THEME_MOYU) +
           '</p>' +
           '<p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">' +
-          leaf(en) +
+          (en === 'PART' ? '' : leaf(en)) +
           '</p>' +
           '</section>' +
           '</section>' +
@@ -1561,7 +1571,7 @@ window.__ModuleLoader__.load({
           inline(title, THEME_DAILY) +
           '</p>' +
           '<p style="margin:0;font-size:11px;color:#6B7280;">' +
-          leaf(meta.words + ' 字 · ' + meta.sections + ' 条') +
+          leaf(meta.words + ' 字 · ' + meta.items + ' 条') +
           '</p>' +
           '</section>'
         )
@@ -1911,6 +1921,7 @@ window.__ModuleLoader__.load({
       const meta = {
         words: countWords(markdown),
         sections: doc.sections.length,
+        items: doc.sections.filter((section) => !/^(?:[一二三四五六七八九十百\d]+[、.．｜|：:\s]+)?(?:写在最后|总结|结语|尾声|后记|参考来源|参考资料|参考文献|来源清单)\s*$/.test(section.title.trim())).length,
         date: formatDate(),
       }
 
@@ -2270,7 +2281,7 @@ window.__ModuleLoader__.load({
 
     function reviewChecks(markdown, html) {
       const text = String(markdown || '')
-      const sources = (text.match(/^- \[.+\]\(.+\)$/gm) || []).length
+      const sources = (text.match(/^\s*[-*+]\s+.*\[[^\]]+\]\(https?:\/\/[^\s]+\)/gm) || []).length
       const numbers = (text.match(/\d+(?:\.\d+)?\s*(?:%|人|例|天|个月|倍|万|亿)/g) || []).length
       const todo = (text.match(/【待补/g) || []).length
       const absolute = (text.match(/治愈|包治|100%|彻底|最强|第一|根治/g) || []).length
@@ -2278,10 +2289,10 @@ window.__ModuleLoader__.load({
       const report = validate(html)
       return [
         { label: '来源引用', ok: sources > 0, detail: sources ? sources + ' 条来源' : '缺少来源清单' },
-        { label: '关键数据', ok: numbers > 0, detail: numbers ? numbers + ' 处数字可核查' : '没有可核查的数据' },
+        { label: '关键数据', ok: numbers > 0, detail: numbers ? numbers + ' 处数字可核查' : '未识别到指标；按栏目判断是否需要数据' },
         { label: '待补占位', ok: todo === 0, detail: todo ? '还有 ' + todo + ' 处【待补】' : '无待补' },
         { label: '绝对化表述', ok: absolute === 0, detail: absolute ? '出现 ' + absolute + ' 处（治愈/100%/第一）' : '未发现' },
-        { label: 'AI 腔', ok: aiStyle <= 1, detail: aiStyle ? aiStyle + ' 处套路化句式' : '句式自然' },
+        { label: 'AI 腔', ok: aiStyle <= 1, detail: aiStyle ? aiStyle + ' 处套路化句式' : '未命中规则，不代表事实已核实' },
         { label: '平台合规', ok: report.ok, detail: report.ok ? '内联样式 + leaf 包裹通过' : report.errors.join('；') },
       ]
     }
@@ -2438,7 +2449,7 @@ window.__ModuleLoader__.load({
         setTheme(data.draft.theme)
         setColumn(data.draft.column)
         setView('write')
-        flash(data && data.review ? '初稿已生成并送审：请在「审查」里确认' : '初稿已生成：选题通过后即可发布')
+        flash('初稿已生成并送审：请在「审查」里确认，通过前不能发布')
       })
 
       const openDraft = (draft) => {
@@ -2464,10 +2475,10 @@ window.__ModuleLoader__.load({
         flash('已译：' + (data.item.titleCn || '完成'))
       })
 
-      const checkAiTells = () => run('AI 味自检', async () => {
+      const checkAiTells = () => run('表达检查', async () => {
         const data = await api('/humanize', { markdown })
         setAiTells(data.result)
-        flash('AI 味 ' + data.result.score + ' 分 · ' + data.result.total + ' 处命中')
+        flash('风格参考 ' + data.result.score + ' 分 · ' + data.result.total + ' 处命中')
       })
 
       const setDraftStatus = (id, status) => run('更新状态', async () => {
@@ -2680,7 +2691,7 @@ window.__ModuleLoader__.load({
                 h('div', { className: 'mr-row-title' }, (report.titleCn || report.title).slice(0, 90)),
                 h('div', { className: 'mr-row-meta' },
                   h('span', null, report.source),
-                  h('span', null, report.peerReviewed ? '同行评审' : '预印本/非评审'),
+                  h('span', null, report.peerReviewed ? '同行评审（来源标记）' : '未确认同行评审'),
                   h('span', null, fmtTime(report.createdAt)),
                 ),
               ))),
@@ -2691,11 +2702,12 @@ window.__ModuleLoader__.load({
                 h('div', { className: 'mr-card' },
                   h('h4', null, reportDetail.title),
                   h('div', { className: 'mr-row-meta', style: { marginBottom: 8 } },
-                    h('span', { className: 'mr-status' }, reportDetail.peerReviewed ? '同行评审' : '预印本'),
+                    h('span', { className: 'mr-status' }, reportDetail.peerReviewed ? '同行评审（来源标记）' : '未确认同行评审'),
                     h('span', null, reportDetail.source),
                     reportDetail.doi ? h('span', null, 'DOI ' + reportDetail.doi) : null,
                     reportDetail.fetchError ? h('span', { style: { color: '#b45309' } }, '原文抓取：' + reportDetail.fetchError) : null,
                   ),
+                  h('p', { style: { fontSize: 12, lineHeight: 1.8 } }, reportDetail.coverageNote || '历史资料包未记录抓取范围，引用前请核对原文。'),
                   reportDetail.abstractCn
                     ? h('p', { style: { fontSize: 12, lineHeight: 1.8, margin: '0 0 8px', fontWeight: 550 } }, '中文：' + reportDetail.abstractCn.slice(0, 800))
                     : null,
@@ -2750,6 +2762,7 @@ window.__ModuleLoader__.load({
         const html = draftId ? renderArticle(markdown, { theme, author }).html : ''
         const checks = draftId ? reviewChecks(markdown, html) : []
         const currentDraft = (state.drafts || []).find((row) => row.id === draftId) || null
+        // 2026-11-30 用户决定：只审选题。发布许可 = 该稿所属选题有人工通过记录。
         const topicApproved = (state.reviews || [])
           .filter((row) => row.kind === 'topic' && row.refId === (currentDraft && currentDraft.topicId) && row.status === 'approved')
           .pop()
@@ -2784,7 +2797,7 @@ window.__ModuleLoader__.load({
                   h('div', { className: 'mr-toolbar' },
                     h('b', { style: { fontSize: 12 } }, draftTitle || '未命名'),
                     h('span', { className: 'mr-spacer', style: { flex: 1 } }),
-                    h('button', { className: 'mr-btn mini', onClick: checkAiTells }, 'AI 味自检'),
+                    h('button', { className: 'mr-btn mini', onClick: checkAiTells }, '表达检查'),
                     h('button', { className: 'mr-btn mini', onClick: copyArticle }, '复制到公众号'),
                     h('button', { className: 'mr-btn mini', onClick: downloadArticle }, '下载 HTML'),
                   ),
@@ -2805,11 +2818,12 @@ window.__ModuleLoader__.load({
                 ),
               ),
               h('div', { className: 'mr-card', style: { marginTop: 12 } },
-                h('h4', null, '发布前检查'),
+                h('h4', null, '发布前审核清单'),
+                h('p', { className: 'mr-note' }, '自动检查不能核实事实。请确认资料覆盖范围、数字口径、标题与结尾的推断边界；发布稿须处理待补，工具推荐须说明是否实际运行。'),
                 aiTells
-                  ? h('div', { className: 'mr-check', style: aiTells.score >= 85 ? null : { background: 'rgba(245,158,11,.08)' } },
-                    h('i', { 'data-bad': String(aiTells.score < 85) }, aiTells.score >= 85 ? '✓' : '!'),
-                    h('b', { style: { width: 74, fontWeight: 600 } }, 'AI 味'),
+                  ? h('div', { className: 'mr-check' },
+                    h('i', null, '·'),
+                    h('b', { style: { width: 74, fontWeight: 600 } }, '风格参考'),
                     h('span', { style: { color: 'var(--dsw-alias-label-secondary,#6b7280)' } },
                       aiTells.score + ' 分（' + aiTells.level + '）· 命中 ' + aiTells.total + ' 处 · ' +
                       (aiTells.hits || []).slice(0, 3).map((hit) => hit.label + '×' + hit.count).join('、')),

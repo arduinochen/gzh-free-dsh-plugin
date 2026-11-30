@@ -301,7 +301,7 @@ export function apply(ctx, userConfig) {
             const body = JSON.parse((await readBody(req)) || '{}')
             const topic = store.state.topics.find((row) => row.id === body.topicId)
             if (!topic) throw new Error('选题不存在')
-            let report = store.state.research.find((row) => row.topicId === topic.id)
+            let report = store.state.research.filter((row) => row.topicId === topic.id).pop()
             if (!report) {
               report = await buildResearch(store, topic, config)
               config.reviewResearch ? submitReview(store, 'research', report.id, '写作时补抓的调研包，待人工核对证据') : null

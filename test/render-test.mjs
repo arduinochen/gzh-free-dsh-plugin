@@ -128,9 +128,20 @@ check('审核清单 6 项', checks.length === 6)
 check('审核清单能识别待补', checks.some((row) => row.label === '待补占位' && row.ok === false))
 check('审核清单能识别来源', checks.some((row) => row.label === '来源引用' && row.ok === true))
 
-// apply 在假 ctx 上注册两个 slot
+// apply 在假 ctx 上注册右侧栏 tab 类型与正文/标题槽
 const registered = []
+const services = {
+  register: (definition) => {
+    registered.push({ registration: 'tab-type', ...definition })
+    return () => {}
+  },
+}
+const eagerInject = (deps, cb) => {
+  cb({ get: (name) => (name === 'sidebarRightTabs' ? services : undefined) })
+  return { dispose: () => {} }
+}
 const fakeCtx = {
+  inject: eagerInject,
   slots: {
     inject: (name, fn) => {
       fn()
@@ -146,8 +157,10 @@ const fakeCtx = {
   },
 }
 module.apply(fakeCtx)
-check('注册侧栏入口', registered.some((row) => row.name === 'sidebar.panellist' && row.id === 'radar'))
-check('注册主面板', registered.some((row) => row.name === 'main' && row.key === 'radar'))
+check('注册右侧栏 tab 类型', registered.some((row) => row.registration === 'tab-type' && row.id === 'dsh-medtech-radar:panel' && row.kind === 'medtech-radar'))
+check('注册右侧栏 tab 正文', registered.some((row) => row.name === 'sidebar.right.pane.tab' && row.key === 'dsh-medtech-radar:panel'))
+check('注册右侧栏 tab 标题', registered.some((row) => row.name === 'sidebar.right.pane.tab.title' && row.key === 'dsh-medtech-radar:panel'))
+check('注册 guide 行', registered.some((row) => row.guide && row.guide.some((g) => g.id === 'medtech-radar')))
 
 // 回归：链接转换 / 条数不含结尾 / 不重复 PART / 标题自带序号去重
 const regress = [

@@ -2121,111 +2121,211 @@ window.__ModuleLoader__.load({
        ============================================================ */
 
     const CSS = `
-.mr-root{position:relative;display:flex;height:100%;min-height:0;background:var(--dsw-alias-bg-base,#fff);color:var(--dsw-alias-label-primary,#1f2328);font:13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.mr-root{
+  --mr-brand:#059669;--mr-brand-strong:#047857;--mr-brand-weak:rgba(5,150,105,.10);
+  --mr-bg:#f6f7f9;--mr-surface:#fff;--mr-subtle:#f2f4f7;--mr-subtle-2:#eef0f3;
+  --mr-border:#e5e7eb;--mr-border-2:#d5d9e0;
+  --mr-text:#1f2328;--mr-text-2:#4b5563;--mr-text-3:#6b7280;
+  --mr-danger:#b91c1c;--mr-danger-bg:rgba(220,38,38,.08);
+  --mr-warn:#b45309;--mr-warn-bg:rgba(245,158,11,.14);
+  --mr-info:#1d4ed8;--mr-info-bg:rgba(37,99,235,.10);
+  --mr-ok-bg:rgba(5,150,105,.10);
+  --mr-r-xs:6px;--mr-r-sm:8px;--mr-r:10px;
+  --mr-s1:4px;--mr-s2:8px;--mr-s3:12px;--mr-s4:16px;--mr-s5:24px;
+  --mr-ctrl:32px;--mr-ctrl-sm:28px;
+  --mr-fs:13.5px;--mr-fs-title:14px;--mr-fs-sm:12px;--mr-fs-page:19px;--mr-fs-sec:15px;
+  position:relative;display:flex;height:100%;min-height:0;overflow:hidden;
+  background:var(--mr-bg);color:var(--mr-text);
+  font:var(--mr-fs)/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  container-type:inline-size;container-name:mr;
+}
 .mr-root *{box-sizing:border-box}
 .mr-root button,.mr-root input,.mr-root select,.mr-root textarea{font:inherit;color:inherit}
-.mr-rail{flex:none;width:76px;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:12px 8px;border-right:1px solid var(--dsw-alias-border-l1,#e6e8ec);background:var(--dsw-specific-sidebar-fill,#fbfbfc)}
-.mr-logo{height:34px;display:flex;align-items:center;justify-content:center;color:#059669;margin-bottom:8px}
+.mr-root :focus-visible{outline:2px solid var(--mr-brand);outline-offset:2px}
+.mr-rail{flex:none;width:76px;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:var(--mr-s2) var(--mr-s2) var(--mr-s3);border-right:1px solid var(--mr-border);background:var(--mr-surface)}
+.mr-logo{height:36px;display:flex;align-items:center;justify-content:center;color:var(--mr-brand);margin-bottom:var(--mr-s2)}
 .mr-nav{display:flex;flex-direction:column;gap:2px}
-.mr-nav button{position:relative;height:44px;border:0;background:transparent;border-radius:9px;cursor:pointer;font-size:11.5px;font-weight:600;color:var(--dsw-alias-label-secondary,#6b7280);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.mr-nav button:hover{background:var(--dsw-alias-bg-layer-2,#f2f4f7);color:var(--dsw-alias-label-primary,#1f2328)}
-.mr-nav button[data-on="true"]{background:rgba(5,150,105,.10);color:#047857}
-.mr-nav button[data-on="true"]:before{content:"";position:absolute;left:-8px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:#059669}
-.mr-nav .mr-badge{position:absolute;top:5px;right:10px;min-width:14px;height:14px;padding:0 4px;border-radius:7px;background:#059669;color:#fff;font-size:9px;line-height:14px;font-weight:700}
-.mr-rail-foot{margin-top:auto;padding:8px 2px;font-size:9.5px;color:var(--dsw-alias-label-secondary,#9aa3af);text-align:center;line-height:1.4;word-break:break-all}
-.mr-main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
-.mr-top{flex:none;display:flex;align-items:center;gap:14px;height:60px;padding:0 20px;border-bottom:1px solid var(--dsw-alias-border-l1,#e6e8ec);background:var(--dsw-alias-bg-base,#fff)}
-.mr-brand{display:flex;flex-direction:column;gap:1px;min-width:0}
-.mr-brand b{font-size:15px;font-weight:700;letter-spacing:.2px}
-.mr-brand span{font-size:11px;color:var(--dsw-alias-label-secondary,#8b93a0)}
-.mr-stats{display:flex;gap:8px;margin-left:12px}
-.mr-stat{display:flex;flex-direction:column;align-items:flex-start;padding:3px 10px;border-left:1px solid var(--dsw-alias-border-l1,#e6e8ec)}
-.mr-stat b{font-size:15px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums}
-.mr-stat span{font-size:10px;color:var(--dsw-alias-label-secondary,#8b93a0)}
-.mr-top .mr-spacer{flex:1}
-.mr-btn{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:8px;border:1px solid var(--dsw-alias-border-l1,#e6e8ec);background:var(--dsw-alias-bg-layer-1,#fff);font-size:12px;font-weight:550;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
-.mr-btn:hover{background:var(--dsw-alias-bg-layer-2,#f4f5f7);border-color:var(--dsw-alias-border-l2,#d6dae1)}
-.mr-btn.primary{background:#059669;border-color:#059669;color:#fff}
-.mr-btn.primary:hover{background:#047857;border-color:#047857}
-.mr-btn.danger{color:#b91c1c;border-color:rgba(220,38,38,.3)}
-.mr-btn.ghost{background:transparent;border-color:transparent;color:var(--dsw-alias-label-secondary,#6b7280)}
-.mr-btn.ghost:hover{background:var(--dsw-alias-bg-layer-2,#f4f5f7)}
-.mr-btn.mini{height:24px;padding:0 8px;font-size:11px;border-radius:6px}
-.mr-btn:disabled{opacity:.5;cursor:default}
-.mr-view{flex:1;min-height:0;overflow:auto;padding:16px 20px 40px}
-.mr-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
-.mr-h h3{margin:0;font-size:14px;font-weight:700}
-.mr-h .mr-note{font-size:11px;color:var(--dsw-alias-label-secondary,#8b93a0)}
-.mr-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:220px;color:var(--dsw-alias-label-secondary,#8b93a0);font-size:12px;text-align:center;border:1px dashed var(--dsw-alias-border-l1,#e6e8ec);border-radius:12px;padding:28px}
-.mr-error{border:1px solid rgba(220,38,38,.35);background:rgba(220,38,38,.06);color:#b91c1c;border-radius:10px;padding:10px 12px;font-size:12px;margin-bottom:12px}
-.mr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.mr-chip{height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,#e6e8ec);background:var(--dsw-alias-bg-layer-1,#fff);font-size:11.5px;cursor:pointer;color:var(--dsw-alias-label-secondary,#6b7280)}
-.mr-chip[data-on="true"]{background:#059669;border-color:#059669;color:#fff}
-.mr-input{height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--dsw-alias-border-l1,#e6e8ec);background:var(--dsw-alias-bg-layer-1,#fff);font-size:12px;outline:none;min-width:0}
-.mr-input:focus{border-color:#059669}
-.mr-select{height:28px;padding:0 6px;border-radius:7px;border:1px solid var(--dsw-alias-border-l1,#e6e8ec);background:var(--dsw-alias-bg-layer-1,#fff);font-size:12px;outline:none}
-.mr-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--dsw-alias-border-l1,#e6e8ec);border-radius:10px;margin-bottom:7px;background:var(--dsw-alias-bg-layer-1,#fff)}
-.mr-row:hover{border-color:var(--dsw-alias-border-l2,#d6dae1)}
+.mr-navbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;padding:5px 2px;border:0;border-radius:var(--mr-r-sm);background:transparent;color:var(--mr-text-3);font-size:12px;font-weight:600;cursor:pointer;transition:background .12s,color .12s}
+.mr-navbtn:hover{background:var(--mr-subtle);color:var(--mr-text)}
+.mr-navbtn:active{background:var(--mr-subtle-2)}
+.mr-navbtn[data-on="true"]{background:var(--mr-brand-weak);color:var(--mr-brand-strong)}
+.mr-navbtn[data-on="true"]:before{content:"";position:absolute;left:-8px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--mr-brand)}
+.mr-navicon{display:flex;align-items:center;justify-content:center;height:18px}
+.mr-navlabel{line-height:1.2;letter-spacing:.2px}
+.mr-badge{position:absolute;top:4px;right:8px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--mr-brand);color:#fff;font-size:11px;line-height:16px;font-weight:700;text-align:center}
+.mr-rail-foot{margin-top:auto;padding:var(--mr-s2) 0 0;font-size:12px;color:var(--mr-text-3);text-align:center;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;background:var(--mr-bg)}
+.mr-top{flex:none;display:flex;align-items:center;gap:var(--mr-s3);padding:10px var(--mr-s4);border-bottom:1px solid var(--mr-border);background:var(--mr-surface);flex-wrap:wrap}
+.mr-brand{display:flex;flex-direction:column;gap:0;min-width:0}
+.mr-brand b{font-size:16px;font-weight:700;letter-spacing:.2px;line-height:1.25}
+.mr-brand span{font-size:12px;color:var(--mr-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-stats{display:flex;gap:var(--mr-s2);margin-left:var(--mr-s1);flex-wrap:wrap}
+.mr-stat{display:flex;flex-direction:column;align-items:flex-start;padding:2px var(--mr-s3);border-left:1px solid var(--mr-border);min-width:0}
+.mr-stat b{font-size:15px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.mr-stat span{font-size:12px;color:var(--mr-text-3);white-space:nowrap}
+.mr-spacer{flex:1}
+.mr-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--mr-ctrl);padding:0 var(--mr-s3);border-radius:var(--mr-r-sm);border:1px solid var(--mr-border-2);background:var(--mr-surface);color:var(--mr-text);font-size:13px;font-weight:550;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+.mr-btn:hover:not(:disabled){background:var(--mr-subtle)}
+.mr-btn:active:not(:disabled){transform:translateY(1px)}
+.mr-btn.primary{background:var(--mr-brand);border-color:var(--mr-brand);color:#fff}
+.mr-btn.primary:hover:not(:disabled){background:var(--mr-brand-strong);border-color:var(--mr-brand-strong)}
+.mr-btn.danger{color:var(--mr-danger);border-color:rgba(220,38,38,.35);background:var(--mr-surface)}
+.mr-btn.danger:hover:not(:disabled){background:var(--mr-danger-bg)}
+.mr-btn.ghost{background:transparent;border-color:transparent;color:var(--mr-text-3)}
+.mr-btn.ghost:hover:not(:disabled){background:var(--mr-subtle);color:var(--mr-text)}
+.mr-btn.mini{height:var(--mr-ctrl-sm);padding:0 var(--mr-s2);font-size:12px}
+.mr-btn:disabled{opacity:.55;cursor:not-allowed}
+.mr-btn[data-loading="true"]{opacity:.75;cursor:progress}
+.mr-view{flex:1;min-height:0;overflow:auto;padding:var(--mr-s4)}
+.mr-pagehead{display:flex;align-items:flex-end;gap:var(--mr-s3);margin:0 0 var(--mr-s4);flex-wrap:wrap}
+.mr-pagehead-main{min-width:0;flex:1}
+.mr-pagehead h2{margin:0;font-size:var(--mr-fs-page);font-weight:700;line-height:1.3;letter-spacing:.2px}
+.mr-pagehead p{margin:2px 0 0;font-size:12.5px;color:var(--mr-text-3);line-height:1.5}
+.mr-page-actions{display:flex;gap:var(--mr-s2);align-items:center;flex-wrap:wrap}
+.mr-h{display:flex;align-items:center;gap:var(--mr-s2);margin:0 0 var(--mr-s3);flex-wrap:wrap}
+.mr-h h3{margin:0;font-size:var(--mr-fs-sec);font-weight:650}
+.mr-note{font-size:12px;color:var(--mr-text-3);line-height:1.5}
+.mr-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--mr-s2);min-height:132px;color:var(--mr-text-3);font-size:13px;text-align:center;border:1px dashed var(--mr-border);border-radius:var(--mr-r);padding:var(--mr-s5) var(--mr-s4);background:var(--mr-surface)}
+.mr-empty b{font-size:14px;color:var(--mr-text);font-weight:600}
+.mr-empty-sm{display:flex;align-items:center;gap:var(--mr-s2);color:var(--mr-text-3);font-size:12.5px;padding:var(--mr-s3);border:1px dashed var(--mr-border);border-radius:var(--mr-r-sm);background:var(--mr-surface)}
+.mr-error{display:flex;align-items:flex-start;gap:var(--mr-s2);border:1px solid rgba(220,38,38,.35);background:var(--mr-danger-bg);color:var(--mr-danger);border-radius:var(--mr-r-sm);padding:var(--mr-s2) var(--mr-s3);font-size:12.5px;line-height:1.5;margin-bottom:var(--mr-s3)}
+.mr-filters{display:flex;align-items:center;gap:var(--mr-s2);flex-wrap:wrap;margin-bottom:var(--mr-s3)}
+.mr-filters .mr-grow{flex:1;min-width:140px}
+.mr-sticky{position:sticky;top:0;z-index:2;background:var(--mr-bg);padding-top:2px;padding-bottom:var(--mr-s2)}
+.mr-chips{display:flex;flex-wrap:wrap;gap:var(--mr-s1)}
+.mr-chip{height:var(--mr-ctrl-sm);padding:0 10px;border-radius:999px;border:1px solid var(--mr-border-2);background:var(--mr-surface);font-size:12px;font-weight:550;cursor:pointer;color:var(--mr-text-2);white-space:nowrap}
+.mr-chip:hover{border-color:var(--mr-brand);color:var(--mr-brand-strong)}
+.mr-chip[data-on="true"]{background:var(--mr-brand);border-color:var(--mr-brand);color:#fff}
+.mr-input,.mr-select{height:var(--mr-ctrl);padding:0 var(--mr-s2);border-radius:var(--mr-r-sm);border:1px solid var(--mr-border-2);background:var(--mr-surface);font-size:13px;outline:none;min-width:0}
+.mr-input:hover,.mr-select:hover{border-color:var(--mr-text-3)}
+.mr-input:focus,.mr-select:focus{border-color:var(--mr-brand);box-shadow:0 0 0 3px rgba(5,150,105,.14)}
+.mr-list{display:flex;flex-direction:column;gap:var(--mr-s2)}
+.mr-row{display:flex;align-items:flex-start;gap:var(--mr-s3);padding:var(--mr-s3);border:1px solid var(--mr-border);border-radius:var(--mr-r);background:var(--mr-surface);transition:border-color .12s,box-shadow .12s}
+.mr-row:hover{border-color:var(--mr-border-2)}
+.mr-row[data-on="true"]{border-color:var(--mr-brand);box-shadow:inset 0 0 0 1px var(--mr-brand)}
 .mr-row-main{flex:1;min-width:0}
-.mr-row-title{font-size:12.5px;font-weight:600;line-height:1.45;cursor:pointer;display:block;color:inherit;text-decoration:none}
-.mr-row-title:hover{color:#047857}
-.mr-row-meta{font-size:10.5px;color:var(--dsw-alias-label-secondary,#8b93a0);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
-.mr-tag{display:inline-block;padding:0 5px;border-radius:4px;background:var(--dsw-alias-bg-layer-2,#f2f4f7);font-size:9.5px;color:var(--dsw-alias-label-secondary,#6b7280);line-height:16px}
-.mr-score{flex:none;width:38px;height:38px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;background:rgba(5,150,105,.08);color:#047857}
-.mr-score b{font-size:13px;line-height:1.1}
-.mr-score span{font-size:8px;opacity:.7}
-.mr-score[data-tone="warm"]{background:rgba(245,158,11,.12);color:#b45309}
-.mr-score[data-tone="low"]{background:var(--dsw-alias-bg-layer-2,#f2f4f7);color:#8b93a0}
-.mr-split{display:flex;gap:14px;align-items:flex-start;min-height:0}
+.mr-row-title{font-size:var(--mr-fs-title);font-weight:600;line-height:1.5;color:var(--mr-text);overflow-wrap:break-word;word-break:break-word}
+.mr-row-title.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mr-row-title.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mr-row-meta{font-size:12px;color:var(--mr-text-3);display:flex;gap:var(--mr-s2);flex-wrap:wrap;margin-top:var(--mr-s1);line-height:1.5;align-items:center}
+.mr-tag{display:inline-block;padding:0 6px;border-radius:var(--mr-r-xs);background:var(--mr-subtle);font-size:12px;color:var(--mr-text-3);line-height:18px;white-space:nowrap}
+.mr-score{flex:none;width:44px;padding:4px 0;border-radius:var(--mr-r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;background:var(--mr-ok-bg);color:var(--mr-brand-strong)}
+.mr-score b{font-size:15px;line-height:1.15;font-weight:700}
+.mr-score span{font-size:11px;opacity:.85;line-height:1.2}
+.mr-score[data-tone="warm"]{background:var(--mr-warn-bg);color:var(--mr-warn)}
+.mr-score[data-tone="low"]{background:var(--mr-subtle);color:var(--mr-text-3)}
+.mr-split{display:flex;gap:var(--mr-s4);align-items:flex-start}
 .mr-pane{flex:1;min-width:0}
-.mr-pane.side{flex:none;width:300px}
-.mr-card{border:1px solid var(--dsw-alias-border-l1,#e6e8ec);border-radius:12px;background:var(--dsw-alias-bg-layer-1,#fff);padding:14px 16px;margin-bottom:12px}
-.mr-card h4{margin:0 0 8px;font-size:12.5px;font-weight:700}
-.mr-kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:11.5px;border-bottom:1px solid var(--dsw-alias-border-l1,#f0f1f3)}
+.mr-pane.side{flex:none;width:320px}
+.mr-card{border:1px solid var(--mr-border);border-radius:var(--mr-r);background:var(--mr-surface);padding:var(--mr-s4);margin-bottom:var(--mr-s3)}
+.mr-card h4{margin:0 0 var(--mr-s2);font-size:13px;font-weight:650}
+.mr-kv{display:flex;justify-content:space-between;gap:var(--mr-s3);padding:6px 0;font-size:12.5px;border-bottom:1px solid var(--mr-border)}
 .mr-kv:last-child{border-bottom:0}
-.mr-kv span:first-child{color:var(--dsw-alias-label-secondary,#8b93a0)}
-.mr-bar{height:6px;border-radius:3px;background:var(--dsw-alias-bg-layer-2,#eef0f3);overflow:hidden}
-.mr-bar i{display:block;height:100%;border-radius:3px;background:#059669}
-.mr-metrics{display:flex;flex-direction:column;gap:6px}
-.mr-metric{display:flex;align-items:center;gap:8px;font-size:11px}
-.mr-metric span{width:64px;color:var(--dsw-alias-label-secondary,#8b93a0)}
-.mr-metric .mr-bar{flex:1}
-.mr-metric b{width:26px;text-align:right;font-variant-numeric:tabular-nums;font-size:11px}
-.mr-funnel{display:flex;gap:6px;margin-bottom:14px}
-.mr-step{flex:1;border:1px solid var(--dsw-alias-border-l1,#e6e8ec);border-radius:10px;padding:9px 10px;background:var(--dsw-alias-bg-layer-1,#fff)}
-.mr-step b{display:block;font-size:17px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums}
-.mr-step span{font-size:10px;color:var(--dsw-alias-label-secondary,#8b93a0)}
-.mr-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mr-editor{flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid var(--dsw-alias-border-l1,#e6e8ec);border-radius:12px;overflow:hidden;height:calc(100vh - 250px);min-height:420px}
-.mr-editor textarea{flex:1;min-height:0;resize:none;border:0;outline:none;padding:14px 16px;background:var(--dsw-alias-bg-base,#fff);font-family:var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px;line-height:1.8}
-.mr-preview{flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid var(--dsw-alias-border-l1,#e6e8ec);border-radius:12px;overflow:hidden;height:calc(100vh - 250px);min-height:420px;background:#f5f6f8}
-.mr-preview-body{flex:1;min-height:0;overflow:auto;padding:16px}
+.mr-kv span:first-child{color:var(--mr-text-3);flex:none;white-space:nowrap}
+.mr-bar{height:6px;border-radius:3px;background:var(--mr-subtle-2);overflow:hidden}
+.mr-bar i{display:block;height:100%;border-radius:3px;background:var(--mr-brand);min-width:3px}
+.mr-metrics{display:flex;flex-direction:column;gap:var(--mr-s1)}
+.mr-metric{display:flex;align-items:center;gap:var(--mr-s2);font-size:12px}
+.mr-metric>span{color:var(--mr-text-3);flex:none}
+.mr-metric .mr-bar{flex:1;min-width:40px}
+.mr-metric>b{flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:12px;font-weight:600}
+.mr-funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:var(--mr-s2);margin-bottom:var(--mr-s3)}
+.mr-step{border:1px solid var(--mr-border);border-radius:var(--mr-r-sm);padding:var(--mr-s2) 10px;background:var(--mr-surface);min-width:0}
+.mr-step b{display:block;font-size:16px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.mr-step span{font-size:12px;color:var(--mr-text-3);display:block;line-height:1.4}
+.mr-grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--mr-s2)}
+.mr-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mr-field>label{font-size:12px;color:var(--mr-text-3)}
+.mr-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--mr-s3);align-items:end}
+.mr-editor,.mr-preview{flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid var(--mr-border);border-radius:var(--mr-r);overflow:hidden;height:520px;background:var(--mr-surface)}
+.mr-editor textarea{flex:1;min-height:0;resize:none;border:0;outline:none;padding:var(--mr-s4);background:var(--mr-surface);font-family:var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12.5px;line-height:1.85}
+.mr-preview{background:#f5f6f8}
+.mr-preview-body{flex:1;min-height:0;overflow:auto;padding:var(--mr-s4)}
 .mr-paper{max-width:677px;margin:0 auto;background:#fff;box-shadow:0 2px 14px rgba(16,24,40,.08);padding:28px 26px 34px}
-.mr-toolbar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l1,#e6e8ec);background:var(--dsw-alias-bg-base,#fff);flex-wrap:wrap}
-.mr-weights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;margin-bottom:12px}
-.mr-weight{display:flex;align-items:center;gap:8px;font-size:11px}
-.mr-weight label{width:62px;color:var(--dsw-alias-label-secondary,#6b7280)}
-.mr-weight input[type=range]{flex:1;accent-color:#059669}
-.mr-weight b{width:24px;text-align:right;font-variant-numeric:tabular-nums}
-.mr-technical{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.mr-kw{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1,#e6e8ec);background:var(--dsw-alias-bg-layer-1,#fff);font-size:11px;cursor:pointer}
-.mr-kw:hover{border-color:#059669;color:#047857}
-.mr-kw i{width:6px;height:6px;border-radius:50%;background:#059669;flex:none}
-.mr-kw b{font-weight:600;font-variant-numeric:tabular-nums}
-.mr-toast{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#1f2328;color:#fff;font-size:12px;font-weight:550;padding:8px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9;pointer-events:none}
-.mr-busy{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#047857}
-.mr-dot{width:6px;height:6px;border-radius:50%;background:#059669;animation:mr-pulse 1s infinite}
+.mr-toolbar{flex:none;display:flex;align-items:center;gap:var(--mr-s2);padding:var(--mr-s2) 10px;border-bottom:1px solid var(--mr-border);background:var(--mr-surface);flex-wrap:wrap}
+.mr-weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--mr-s2) var(--mr-s4);margin-bottom:var(--mr-s2)}
+.mr-weight{display:flex;align-items:center;gap:var(--mr-s2);font-size:12px}
+.mr-weight label{flex:none;width:64px;color:var(--mr-text-3)}
+.mr-weight input[type=range]{flex:1;accent-color:var(--mr-brand);min-width:60px}
+.mr-weight b{width:26px;text-align:right;font-variant-numeric:tabular-nums}
+.mr-technical{display:flex;flex-wrap:wrap;gap:var(--mr-s1)}
+.mr-kw{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid var(--mr-border-2);background:var(--mr-surface);font-size:12px;cursor:pointer;color:var(--mr-text)}
+.mr-kw:hover{border-color:var(--mr-brand);color:var(--mr-brand-strong)}
+.mr-kw i{width:6px;height:6px;border-radius:50%;background:var(--mr-brand);flex:none}
+.mr-kw b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--mr-text-3)}
+.mr-toast{position:absolute;left:50%;bottom:var(--mr-s5);transform:translateX(-50%);background:#1f2328;color:#fff;font-size:12.5px;font-weight:550;padding:var(--mr-s2) var(--mr-s4);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9;pointer-events:none;max-width:90%}
+.mr-busy{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mr-brand-strong)}
+.mr-dot{width:6px;height:6px;border-radius:50%;background:var(--mr-brand);animation:mr-pulse 1s infinite}
 @keyframes mr-pulse{0%,100%{opacity:.35}50%{opacity:1}}
-.mr-check{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:11.5px;border-bottom:1px solid var(--dsw-alias-border-l1,#f0f1f3)}
+.mr-check{display:flex;align-items:flex-start;gap:var(--mr-s2);padding:6px 0;font-size:12.5px;border-bottom:1px solid var(--mr-border)}
 .mr-check:last-child{border-bottom:0}
-.mr-check i{flex:none;width:14px;height:14px;border-radius:50%;margin-top:1px;font-style:normal;font-size:9px;line-height:14px;text-align:center;color:#fff;background:#059669}
+.mr-check i{flex:none;width:16px;height:16px;border-radius:50%;margin-top:1px;font-style:normal;font-size:11px;line-height:16px;text-align:center;color:#fff;background:var(--mr-brand)}
 .mr-check i[data-bad="true"]{background:#d97706}
-.mr-status{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:600;background:var(--dsw-alias-bg-layer-2,#f2f4f7);color:var(--dsw-alias-label-secondary,#6b7280)}
-.mr-status[data-s="review"]{background:rgba(245,158,11,.14);color:#b45309}
-.mr-status[data-s="approved"]{background:rgba(37,99,235,.12);color:#1d4ed8}
-.mr-status[data-s="published"]{background:rgba(5,150,105,.12);color:#047857}
-.mr-link{color:#059669;text-decoration:none;font-size:11px}
+.mr-status{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--mr-subtle);color:var(--mr-text-2);white-space:nowrap}
+.mr-status[data-s="review"]{background:var(--mr-warn-bg);color:var(--mr-warn)}
+.mr-status[data-s="approved"]{background:var(--mr-info-bg);color:var(--mr-info)}
+.mr-status[data-s="published"]{background:var(--mr-ok-bg);color:var(--mr-brand-strong)}
+.mr-status[data-s="error"]{background:var(--mr-danger-bg);color:var(--mr-danger)}
+.mr-status[data-s="idle"]{background:var(--mr-subtle);color:var(--mr-text-3)}
+.mr-link{color:var(--mr-brand-strong);text-decoration:none;font-size:12.5px;font-weight:550}
 .mr-link:hover{text-decoration:underline}
+.mr-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.mr-table th{text-align:left;font-weight:600;color:var(--mr-text-3);padding:6px 8px;border-bottom:1px solid var(--mr-border);white-space:nowrap}
+.mr-table td{padding:6px 8px;border-bottom:1px solid var(--mr-border);vertical-align:top}
+.mr-table tr:last-child td{border-bottom:0}
+.mr-more{position:relative;display:inline-flex}
+.mr-more-menu{position:absolute;right:0;top:calc(100% + 4px);min-width:150px;background:var(--mr-surface);border:1px solid var(--mr-border);border-radius:var(--mr-r-sm);box-shadow:0 8px 24px rgba(16,24,40,.12);padding:4px;z-index:5;display:flex;flex-direction:column;gap:2px}
+.mr-more-menu button{text-align:left;border:0;background:transparent;border-radius:var(--mr-r-xs);padding:6px 8px;font-size:12.5px;cursor:pointer;color:var(--mr-text)}
+.mr-more-menu button:hover{background:var(--mr-subtle)}
+.mr-more-menu button.danger{color:var(--mr-danger)}
+.mr-srcrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--mr-s2);align-items:center;padding:8px var(--mr-s3);border-bottom:1px solid var(--mr-border)}
+.mr-srcrow:last-child{border-bottom:0}
+.mr-srcrow[data-off="true"]{background:var(--mr-subtle)}
+.mr-srcname{font-size:13px;font-weight:600;overflow-wrap:break-word;word-break:break-word}
+.mr-srcmeta{font-size:12px;color:var(--mr-text-3);display:flex;gap:var(--mr-s2);flex-wrap:wrap;margin-top:2px;align-items:center}
+.mr-group{border:1px solid var(--mr-border);border-radius:var(--mr-r);background:var(--mr-surface);margin-bottom:var(--mr-s3);overflow:hidden}
+.mr-group-head{display:flex;align-items:center;gap:var(--mr-s2);padding:8px var(--mr-s3);background:var(--mr-subtle);border:0;width:100%;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mr-text);text-align:left}
+.mr-group-head:hover{background:var(--mr-subtle-2)}
+.mr-savebar{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.mr-savebar[data-state="dirty"]{color:var(--mr-warn)}
+.mr-savebar[data-state="saved"]{color:var(--mr-brand-strong)}
+.mr-savebar[data-state="saving"]{color:var(--mr-text-3)}
+.mr-savebar[data-state="error"]{color:var(--mr-danger)}
+.mr-tabs{display:inline-flex;border:1px solid var(--mr-border-2);border-radius:var(--mr-r-sm);overflow:hidden}
+.mr-tabs button{border:0;background:var(--mr-surface);padding:0 12px;height:var(--mr-ctrl-sm);font-size:12.5px;cursor:pointer;color:var(--mr-text-2)}
+.mr-tabs button[data-on="true"]{background:var(--mr-brand);color:#fff}
+.mr-back{display:none}
+.mr-write-tabs{display:none}
+@container mr (max-width:1080px){
+  .mr-split{flex-direction:column;align-items:stretch}
+  .mr-pane.side{width:auto}
+  .mr-write-tabs{display:inline-flex}
+  .mr-split[data-pane="edit"] .mr-preview{display:none}
+  .mr-split[data-pane="preview"] .mr-editor{display:none}
+}
+@container mr (max-width:900px){
+  .mr-split[data-detail="1"] .mr-pane-list{display:none}
+  .mr-back{display:inline-flex}
+  .mr-editor,.mr-preview{height:420px}
+}
+@container mr (max-width:860px){
+  .mr-stat.secondary{display:none}
+  .mr-brand span{display:none}
+}
+@container mr (max-width:760px){
+  .mr-view{padding:var(--mr-s3)}
+  .mr-top{padding:8px var(--mr-s3);gap:var(--mr-s2)}
+  .mr-rail{width:64px;padding:var(--mr-s2) 4px var(--mr-s3)}
+  .mr-grid2{grid-template-columns:1fr}
+  .mr-funnel{grid-template-columns:repeat(2,1fr)}
+  .mr-pane.side{width:auto}
+}
+@container mr (max-width:620px){
+  .mr-rail{width:56px}
+  .mr-navlabel{font-size:11px}
+  .mr-rail-foot{display:none}
+  .mr-pagehead h2{font-size:17px}
+}
 `
 
     function MarkIcon(props) {
@@ -2236,6 +2336,32 @@ window.__ModuleLoader__.load({
         { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' },
         h('path', { d: 'M4 12h3l2-5 3 10 2-5h6' }),
         h('circle', { cx: 12, cy: 12, r: 9, strokeOpacity: 0.35 }),
+      )
+    }
+
+    /* 左侧导航图标：统一 24 网格线性风格 */
+    const NAV_PATHS = {
+      feed: ['M4 6h16', 'M4 12h16', 'M4 18h10'],
+      topics: ['M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z', 'M9 21h6'],
+      research: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z', 'M20 20l-4.2-4.2'],
+      write: ['M4 20l1-4L16 5l3 3L8 19z', 'M14 7l3 3'],
+      drafts: ['M6 3h8l4 4v14H6z', 'M14 3v5h5', 'M9 13h6', 'M9 17h4'],
+      review: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M8 12l2.5 2.5L16 9'],
+      radar: ['M12 12a9 9 0 1 0 9 9', 'M12 12a4.5 4.5 0 1 0 4.5 4.5', 'M12 12v9'],
+      sources: ['M5 19a1 1 0 1 0 0 .01', 'M5 12a7 7 0 0 1 7 7', 'M5 5a14 14 0 0 1 14 14'],
+      analytics: ['M5 20V11', 'M12 20V4', 'M19 20v-6'],
+      discover: ['M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z'],
+      articles: ['M6 3h8l4 4v14H6z', 'M14 3v5h5', 'M9 13h6', 'M9 17h4'],
+      settings: ['M4 7h9', 'M17 7h3', 'M4 17h3', 'M11 17h9', 'M15 7a2 2 0 1 0 0 .01', 'M9 17a2 2 0 1 0 0 .01'],
+    }
+
+    function NavIcon(props) {
+      const name = props && props.name
+      const paths = NAV_PATHS[name] || NAV_PATHS.feed
+      return h(
+        'svg',
+        { width: 17, height: 17, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' },
+        paths.map((d, index) => h('path', { key: index, d })),
       )
     }
 
@@ -2306,7 +2432,7 @@ window.__ModuleLoader__.load({
 
     function App() {
       const [state, setState] = useState(null)
-      const [view, setView] = useState('feed')
+      const [view, setView] = useState('discover')
       const [busy, setBusy] = useState('')
       const [toast, setToast] = useState('')
       const [error, setError] = useState('')
@@ -2327,8 +2453,29 @@ window.__ModuleLoader__.load({
       const [author, setAuthor] = useState('')
       const [pickTopic, setPickTopic] = useState('')
       const [sourceForm, setSourceForm] = useState({ open: false, name: '', url: '', kind: 'rss', category: 'research', query: '' })
+      /* 本次 UI 改造新增的展示态（不参与业务） */
+      const [showAllKeywords, setShowAllKeywords] = useState(false)
+      const [collapsedCats, setCollapsedCats] = useState({})
+      const [srcQuery, setSrcQuery] = useState('')
+      const [srcStatus, setSrcStatus] = useState('all')
+      const [writePane, setWritePane] = useState('edit')
+      const [saveState, setSaveState] = useState('saved')
+      const [busySource, setBusySource] = useState('')
+      const [openMenu, setOpenMenu] = useState('')
+      const [metricEdit, setMetricEdit] = useState({})
+      /* 信息架构改版：三入口 + 文章内工作区 */
+      const [discoverMode, setDiscoverMode] = useState('picked')
+      const [showTrends, setShowTrends] = useState(false)
+      const [articleFilter, setArticleFilter] = useState('active')
+      const [artPanel, setArtPanel] = useState('')
+      const [createFor, setCreateFor] = useState('')
+      const [createColumn, setCreateColumn] = useState('')
+      const [showChecks, setShowChecks] = useState(true)
+      const [prefs, setPrefs] = useState({ theme: 'moyu-green', author: '' })
+      const prefsLoaded = useRef(false)
       const timer = useRef(null)
       const toastTimer = useRef(null)
+      const savedRef = useRef('')
 
       const flash = (message) => {
         setToast(message)
@@ -2341,6 +2488,151 @@ window.__ModuleLoader__.load({
         setState(next)
         if (!draftWeights) setDraftWeights(next.weights)
       }
+
+      /* ---------- 展示辅助（不改业务） ---------- */
+
+      const pageHead = (title, desc, actions) =>
+        h('div', { className: 'mr-pagehead' },
+          h('div', { className: 'mr-pagehead-main' },
+            h('h2', null, title),
+            desc ? h('p', null, desc) : null,
+          ),
+          actions && actions.length ? h('div', { className: 'mr-page-actions' }, actions) : null,
+        )
+
+      const docSnapshot = () => JSON.stringify({ t: draftTitle, m: markdown, th: theme, c: column })
+      /* 传入刚落库的值，避免 setState 尚未生效时读到旧值把新文档标成「未保存」 */
+      const snapshotOf = (next) => JSON.stringify({
+        t: next && next.title !== undefined ? next.title : draftTitle,
+        m: next && next.markdown !== undefined ? next.markdown : markdown,
+        th: next && next.theme !== undefined ? next.theme : theme,
+        c: next && next.column !== undefined ? next.column : column,
+      })
+      const markSaved = (next) => {
+        savedRef.current = next ? snapshotOf(next) : docSnapshot()
+        setSaveState('saved')
+      }
+      const isDirty = () => Boolean(draftId) && docSnapshot() !== savedRef.current
+      /* 切页 / 切草稿前拦未保存编辑，避免静默丢失 */
+      const guardLeave = (go) => {
+        if (!draftId || !isDirty()) return go()
+        const ok = typeof window === 'undefined' || typeof window.confirm !== 'function'
+          ? true
+          : window.confirm('有未保存的修改，离开会丢失。继续？')
+        return ok ? go() : undefined
+      }
+      const goto = (next) => guardLeave(() => {
+        /* 点「我的文章」回到列表；文章工作区用「← 所有文章」或列表里的「打开」进入 */
+        if (next === 'articles') {
+          setDraftId('')
+          savedRef.current = ''
+          setSaveState('saved')
+          setArtPanel('')
+        }
+        setView(next)
+      })
+
+      /* ---------- 信息架构：偏好 / 阶段 / 文章工作区 ---------- */
+
+      /* 主题与署名是「记得住」的偏好，只存本地，不影响正文 */
+      const readPrefs = () => {
+        try {
+          const raw = window.localStorage && window.localStorage.getItem(STORE_KEY)
+          if (!raw) return null
+          const parsed = JSON.parse(raw)
+          return parsed && typeof parsed === 'object' ? parsed : null
+        } catch {
+          return null
+        }
+      }
+      const writePrefs = (next) => {
+        try {
+          if (window.localStorage) window.localStorage.setItem(STORE_KEY, JSON.stringify(next))
+        } catch {
+          /* 存储不可用时静默 */
+        }
+      }
+
+      /* 与后端 approvalForPublish 同口径：该稿所属选题有人工（human(ui)）通过 */
+      const topicReviewOf = (draft) =>
+        (state.reviews || []).filter((row) => row.kind === 'topic' && row.refId === (draft && draft.topicId)).pop() || null
+      const canPublishDraft = (draft) => {
+        const review = topicReviewOf(draft)
+        return Boolean(review && review.status === 'approved' && review.decidedBy === 'human(ui)')
+      }
+      const draftReviewOf = (draft) =>
+        (state.reviews || []).filter((row) => row.kind === 'draft' && row.refId === (draft && draft.id)).pop() || null
+
+      /* 当前阶段必须由真实状态推导；异常照实说出来，不合并成「通过」 */
+      const stageOf = (draft) => {
+        const topicReview = topicReviewOf(draft)
+        if (draft.status === 'published') return { key: 'done', label: '已发布', next: '回填运营数据', tone: 'published' }
+        if (canPublishDraft(draft)) return { key: 'ready', label: '待发布', next: '标记已发布', tone: 'approved' }
+        if (topicReview && topicReview.status === 'pending') return { key: 'confirm', label: '等待人工确认', next: '在本文底部通过或退回', tone: 'review' }
+        if (topicReview && topicReview.status === 'rejected') return { key: 'rejected', label: '已退回', next: '按意见修改后重新提交确认', tone: 'error' }
+        if (draft.status === 'approved') return { key: 'conflict', label: '状态不一致', next: '该稿标记为已通过，但选题没有人通过记录', tone: 'error' }
+        return { key: 'drafting', label: '写作中', next: '改正文，然后提交人工确认', tone: 'draft' }
+      }
+      const checksOf = (draft) => {
+        const html = renderArticle(draft.markdown, { theme: draft.theme || 'moyu-green', author }).html
+        return reviewChecks(draft.markdown, html)
+      }
+
+      const articleOf = (id) => (state.drafts || []).find((row) => row.id === id) || null
+
+      const loadDraftIntoEditor = (draft) => {
+        setDraftId(draft.id)
+        setMarkdown(draft.markdown || '')
+        setDraftTitle(draft.title || '')
+        setTheme(draft.theme || prefs.theme || 'moyu-green')
+        setColumn(draft.column || 'medical-ai')
+        setAiTells(null)
+        setArtPanel('')
+        setWritePane('edit')
+        markSaved({ title: draft.title || '', markdown: draft.markdown || '', theme: draft.theme || prefs.theme || 'moyu-green', column: draft.column || 'medical-ai' })
+      }
+
+      /* 进入某篇文章的工作区（同一页面内），离开前拦未保存编辑 */
+      const openArticle = (draft) => {
+        if (!draft) return
+        if (draftId && draftId !== draft.id && isDirty()) {
+          const ok = typeof window === 'undefined' || typeof window.confirm !== 'function'
+            ? true
+            : window.confirm('当前文章有未保存的修改，切换会丢失。继续？')
+          if (!ok) return
+        }
+        loadDraftIntoEditor(draft)
+        setView('articles')
+      }
+
+      /* 从「发现」发起：写这篇 —— 选题与栏目在此一次性设定 */
+      const startArticle = (item, columnId) => run('生成草稿', async () => {
+        const topic = state.topics.find((row) => row.itemId === item.id)
+        if (!topic) throw new Error('这条素材还没进入选题池：先在「全部素材」里换一条，或等下一轮采集后自动评分')
+        const col = columnId || state.columns[0].id
+        const data = await api('/draft', { topicId: topic.id, column: col, theme: prefs.theme || 'moyu-green' })
+        applyState(data.state)
+        loadDraftIntoEditor(data.draft)
+        setView('articles')
+        setCreateFor('')
+        flash('初稿已生成。资料、正文、检查、确认都在这一页完成')
+      })
+
+      /* 提交「选题」人工确认：沿用现有 review submit 接口（决定权仍在人） */
+      const submitTopicConfirm = (draft) => run('提交人工确认', async () => {
+        const data = await api('/review', { action: 'submit', kind: 'topic', refId: draft.topicId, note: '文章工作区内提交，待人工确认' })
+        applyState(data.state)
+        flash('已提交人工确认，通过后可标记发布')
+      })
+
+      /* 文章内的人工确认（通过 / 退回），决定权不变，只是不再跳页 */
+      const decideTopicInline = (draft, decision) => run('人工确认', async () => {
+        const review = topicReviewOf(draft)
+        if (!review) throw new Error('还没有可处理的确认项，请先提交')
+        const data = await api('/review', { action: 'decide', id: review.id, decision })
+        applyState(data.state)
+        flash(decision === 'approved' ? '已通过，可以标记发布' : '已退回，按意见修改后可重新提交')
+      })
 
       const run = async (label, work) => {
         setBusy(label)
@@ -2370,6 +2662,40 @@ window.__ModuleLoader__.load({
           if (toastTimer.current) clearTimeout(toastTimer.current)
         }
       }, [])
+
+      /* 编辑内容变化时同步「未保存 / 已保存」提示 */
+      useEffect(() => {
+        if (!draftId) return
+        if (saveState === 'saving' || saveState === 'error') return
+        setSaveState(docSnapshot() === savedRef.current ? 'saved' : 'dirty')
+      }, [markdown, draftTitle, theme, column, draftId])
+
+      /* Esc 关闭更多菜单 */
+      useEffect(() => {
+        if (!openMenu) return undefined
+        const onKey = (event) => { if (event.key === 'Escape') setOpenMenu('') }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+      }, [openMenu])
+
+      /* 读取一次本地偏好（主题 / 署名） */
+      useEffect(() => {
+        if (prefsLoaded.current) return
+        prefsLoaded.current = true
+        const saved = readPrefs()
+        if (!saved) return
+        if (typeof saved.theme === 'string' && THEMES.some((row) => row.id === saved.theme)) setTheme(saved.theme)
+        if (typeof saved.author === 'string') setAuthor(saved.author)
+        setPrefs({ theme: saved.theme || 'moyu-green', author: typeof saved.author === 'string' ? saved.author : '' })
+      }, [])
+
+      /* 记住偏好：只影响预览与导出，不触发正文重生成 */
+      useEffect(() => {
+        if (!prefsLoaded.current) return
+        const next = { theme, author }
+        setPrefs(next)
+        writePrefs(next)
+      }, [theme, author])
 
       const collect = () => run('采集', async () => {
         const data = await api('/collect', { force: true })
@@ -2425,10 +2751,9 @@ window.__ModuleLoader__.load({
         applyState(data.state)
         setReportId(data.report.id)
         setReportDetail(data.report)
-        setView('research')
+        setArtPanel('research')
         flash('调研包已生成：' + (data.report.fetchError ? '原文抓取受限，使用摘要' : '已抓取原文'))
       })
-
       const viewReport = (report) => run('读取调研包', async () => {
         const data = await api('/research/view', { id: report.id })
         setReportDetail(data.report)
@@ -2451,24 +2776,35 @@ window.__ModuleLoader__.load({
         setDraftTitle(data.draft.title)
         setTheme(data.draft.theme)
         setColumn(data.draft.column)
-        setView('write')
+        setWritePane('edit')
+        markSaved({ title: data.draft.title, markdown: data.draft.markdown, theme: data.draft.theme, column: data.draft.column })
+        setView('articles')
         flash('初稿已生成并送审：请在「审查」里确认，通过前不能发布')
       })
 
-      const openDraft = (draft) => {
+      const openDraft = (draft) => guardLeave(() => {
         setAiTells(null)
         setDraftId(draft.id)
         setMarkdown(draft.markdown)
         setDraftTitle(draft.title)
         setTheme(draft.theme || 'moyu-green')
         setColumn(draft.column || 'medical-ai')
-        setView('write')
-      }
+        markSaved({ title: draft.title, markdown: draft.markdown, theme: draft.theme || 'moyu-green', column: draft.column || 'medical-ai' })
+        setWritePane('edit')
+        setView('articles')
+      })
 
       const saveDraft = () => run('保存草稿', async () => {
-        const data = await api('/draft/save', { id: draftId, markdown, title: draftTitle, theme, column })
-        applyState(data.state)
-        flash(data.review ? '已保存并重新送审：编辑会让旧审批失效' : '已保存')
+        setSaveState('saving')
+        try {
+          const data = await api('/draft/save', { id: draftId, markdown, title: draftTitle, theme, column })
+          applyState(data.state)
+          markSaved()
+          flash(data.review ? '已保存并重新送审：编辑会让旧审批失效' : '已保存')
+        } catch (err) {
+          setSaveState('error')
+          throw err
+        }
       })
 
       const translateItem = (item) => run('翻译', async () => {
@@ -2519,7 +2855,16 @@ window.__ModuleLoader__.load({
       }
 
       if (!state) {
-        return h('div', { className: 'mr-root' }, h(StyleTag), h('div', { className: 'mr-empty' }, busy || '正在读取本地数据…'))
+        return h('div', { className: 'mr-root' },
+          h(StyleTag),
+          h('div', { className: 'mr-empty' },
+            h('b', null, error ? '读取数据失败' : (busy || '正在读取本地数据…')),
+            error
+              ? h('div', null, error)
+              : h('div', { style: { fontSize: 12 } }, '数据来自本机 radar.json，不会上传。'),
+            error ? h('button', { className: 'mr-btn mini', type: 'button', onClick: load }, '重试') : null,
+          ),
+        )
       }
 
       const stats = state.stats
@@ -2528,641 +2873,699 @@ window.__ModuleLoader__.load({
       const categoryColor = (id) => (categories.find((row) => row.id === id) || {}).color || '#059669'
 
       const navItems = [
-        ['feed', '资讯', null],
-        ['topics', '选题', stats.candidates],
-        ['research', '调研', stats.research],
-        ['write', '创作', null],
-        ['drafts', '文章', stats.drafts],
-        ['review', '审查', stats.reviewsPending || null],
-        ['radar', '雷达', null],
-        ['sources', '信源', null],
-        ['analytics', '分析', null],
+        ['discover', '发现', null],
+        ['articles', '我的文章', stats.drafts || null],
+        ['settings', '设置', null],
       ]
 
-      /* ---------- 视图：实时资讯 ---------- */
+/* ---------- 视图：发现（资讯 + 选题 + 雷达） ---------- */
 
-      const renderFeed = () => {
-        const keyword = feedQuery.trim().toLowerCase()
-        const items = state.items.filter((item) => {
+      const renderDiscover = () => {
+        const query = feedQuery.trim().toLowerCase()
+        const matches = (item) => {
           if (feedCat !== 'all' && item.category !== feedCat) return false
-          if (!keyword) return true
-          return (item.title + ' ' + (item.summary || '') + ' ' + (item.tags || []).join(' ')).toLowerCase().includes(keyword)
-        })
+          if (!query) return true
+          return (item.title + ' ' + (item.titleCn || '') + ' ' + (item.summary || '') + ' ' + (item.summaryCn || '') + ' ' + (item.tags || []).join(' ')).toLowerCase().includes(query)
+        }
+        const topicOf = (item) => state.topics.find((row) => row.itemId === item.id) || null
+        const pickedItems = state.topics
+          .filter((topic) => topic.status === 'candidate' || topic.status === 'selected' || topic.status === 'writing')
+          .map((topic) => ({ topic, item: state.items.find((row) => row.id === topic.itemId) }))
+          .filter((row) => row.item && matches(row.item))
+          .sort((a, b) => (b.topic.score || 0) - (a.topic.score || 0))
+          .slice(0, 40)
+          .map((row) => row.item)
+        const allItems = state.items.filter(matches).slice(0, 200)
+        const items = discoverMode === 'picked' ? pickedItems : allItems
+        const keywordTop = showAllKeywords ? state.keywords : state.keywords.slice(0, 12)
+
+        const card = (item) => {
+          const topic = topicOf(item)
+          const picking = createFor === item.id
+          const reason = topic
+            ? (topic.note || '综合评分靠前')
+            : '未进入选题池，暂不可直接写'
+          return h('div', { key: item.id, className: 'mr-row' },
+            h('div', { className: 'mr-row-main' },
+              h('div', { className: 'mr-row-title clamp2', title: item.titleCn || item.title }, item.titleCn || item.title),
+              h('div', { className: 'mr-note', style: { marginTop: 4 } }, reason),
+              h('div', { className: 'mr-row-meta' },
+                h('span', { style: { color: categoryColor(item.category) } }, categoryName(item.category)),
+                h('span', null, item.sourceName || '—'),
+                item.publishedAt ? h('span', null, relTime(item.publishedAt)) : null,
+              ),
+              picking
+                ? h('div', { className: 'mr-filters', style: { margin: '8px 0 0' } },
+                  h('span', { className: 'mr-note' }, '栏目'),
+                  h('select', {
+                    className: 'mr-select', value: createColumn || state.columns[0].id, 'aria-label': '选择栏目',
+                    style: { maxWidth: 220 },
+                    onChange: (event) => setCreateColumn(event.target.value),
+                  }, state.columns.map((row) => h('option', { key: row.id, value: row.id }, row.name))),
+                  h('button', {
+                    className: 'mr-btn mini primary', type: 'button', disabled: Boolean(busy),
+                    onClick: () => startArticle(item, createColumn || state.columns[0].id),
+                  }, '确认生成初稿'),
+                  h('button', { className: 'mr-btn mini', type: 'button', onClick: () => setCreateFor('') }, '取消'),
+                )
+                : null,
+            ),
+            h('div', { style: { flex: 'none' } },
+              topic
+                ? h('button', {
+                  className: 'mr-btn primary', type: 'button', disabled: Boolean(busy),
+                  'aria-expanded': String(picking),
+                  onClick: () => {
+                    if (picking) { setCreateFor(''); return }
+                    setCreateFor(item.id)
+                    setCreateColumn(prefs.column || state.columns[0].id)
+                  },
+                }, picking ? '收起' : '写这篇')
+                : h('span', { className: 'mr-note', style: { maxWidth: 88, textAlign: 'right' } }, '暂不可写'),
+            ),
+          )
+        }
+
         return h('div', null,
-          h('div', { className: 'mr-chips' },
-            h('button', { className: 'mr-chip', 'data-on': String(feedCat === 'all'), onClick: () => setFeedCat('all') }, '全部 ' + state.items.length),
-            categories.map((row) => h('button', {
-              key: row.id, className: 'mr-chip', 'data-on': String(feedCat === row.id),
-              onClick: () => setFeedCat(row.id),
-            }, row.name)),
-            h('span', { style: { flex: 1 } }),
+          pageHead('发现', '默认看精选；材料不够再切到全部素材。'),
+          h('div', { className: 'mr-filters' },
+            h('div', { className: 'mr-chips' },
+              h('button', { type: 'button', className: 'mr-chip', 'data-on': String(discoverMode === 'picked'), onClick: () => setDiscoverMode('picked') }, '精选 ' + pickedItems.length),
+              h('button', { type: 'button', className: 'mr-chip', 'data-on': String(discoverMode === 'all'), onClick: () => setDiscoverMode('all') }, '全部素材 ' + state.items.length),
+            ),
+            h('span', { className: 'mr-grow' }),
+            h('button', { className: 'mr-btn primary', type: 'button', onClick: collect, disabled: Boolean(busy) }, '立即采集'),
+          ),
+          h('div', { className: 'mr-filters' },
+            h('div', { className: 'mr-chips' },
+              h('button', { type: 'button', className: 'mr-chip', 'data-on': String(feedCat === 'all'), onClick: () => setFeedCat('all') }, '全部分类'),
+              categories.map((row) => h('button', {
+                key: row.id, type: 'button', className: 'mr-chip', 'data-on': String(feedCat === row.id),
+                onClick: () => setFeedCat(row.id),
+              }, row.name)),
+            ),
+            h('span', { className: 'mr-grow' }),
             h('input', {
-              className: 'mr-input', placeholder: '搜索标题 / 关键词', value: feedQuery,
-              style: { width: 220 },
+              className: 'mr-input', placeholder: '搜索标题 / 摘要 / 标签', value: feedQuery,
+              style: { width: 200, maxWidth: '100%' }, 'aria-label': '搜索素材',
               onChange: (event) => setFeedQuery(event.target.value),
             }),
           ),
           items.length === 0
-            ? h('div', { className: 'mr-empty' }, '还没有素材。点右上角「立即采集」跑一轮信源。')
-            : items.slice(0, 200).map((item) => {
-              const expanded = openItem === item.id
-              return h('div', { key: item.id, className: 'mr-row' },
-                h('div', { className: 'mr-score', 'data-tone': scoreTone(item.score), title: '选题综合评分' },
-                  h('b', null, item.score ? Math.round(item.score) : '—'),
-                  h('span', null, '分'),
-                ),
-                h('div', { className: 'mr-row-main' },
-                  h('a', {
-                    className: 'mr-row-title', href: item.url || '#', target: '_blank', rel: 'noreferrer',
-                    onClick: (event) => { event.preventDefault(); setOpenItem(expanded ? '' : item.id) },
-                  }, item.titleCn || item.title),
-                  h('div', { className: 'mr-row-meta' },
-                    h('span', { style: { color: categoryColor(item.category) } }, categoryName(item.category)),
-                    h('span', null, item.sourceName),
-                    h('span', null, relTime(item.publishedAt || item.collectedAt)),
-                    (item.tags || []).slice(0, 4).map((tag) => h('span', { key: tag, className: 'mr-tag' }, tag)),
-                  ),
-                  expanded ? h('div', { style: { marginTop: 8 } },
-                    h('p', { style: { margin: '0 0 8px', fontSize: 12, lineHeight: 1.7, color: 'var(--dsw-alias-label-secondary,#59616d)' } },
-                      (item.summary || '（无摘要）').slice(0, 600)),
-                    item.summaryCn
-                      ? h('p', { style: { margin: '0 0 8px', fontSize: 12, lineHeight: 1.7 } }, '中文摘要：' + item.summaryCn.slice(0, 400))
-                      : null,
-                    h('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
-                      h('button', { className: 'mr-btn mini primary', onClick: () => toggleTopic({ id: (state.topics.find((row) => row.itemId === item.id) || {}).id, itemId: item.id }, 'select'), disabled: !state.topics.some((row) => row.itemId === item.id) }, '加入选题'),
-                      item.titleCn
-                        ? h('span', { className: 'mr-tag' }, '已有中文')
-                        : h('button', { className: 'mr-btn mini', onClick: () => translateItem(item) }, '译成中文'),
-                      h('a', { className: 'mr-link', href: item.url, target: '_blank', rel: 'noreferrer' }, '打开原文 ↗'),
-                    ),
-                  ) : null,
-                ),
+            ? h('div', { className: 'mr-empty' },
+              h('b', null, discoverMode === 'picked' ? '精选里暂时没有可写的素材' : '没有符合条件的素材'),
+              discoverMode === 'picked'
+                ? h('button', { className: 'mr-btn mini', type: 'button', onClick: () => setDiscoverMode('all') }, '切到全部素材')
+                : h('button', { className: 'mr-btn mini', type: 'button', onClick: () => { setFeedQuery(''); setFeedCat('all') } }, '清除筛选'),
+            )
+            : h('div', { className: 'mr-list' }, items.map(card)),
+          h('div', { className: 'mr-card', style: { marginTop: 'var(--mr-s4)' } },
+            h('div', { className: 'mr-h' },
+              h('h4', { style: { margin: 0 } }, '选题线索'),
+              h('span', { className: 'mr-note' }, '关键词出现次数与事件聚合'),
+              h('span', { className: 'mr-spacer' }),
+              h('button', {
+                className: 'mr-btn mini', type: 'button', 'aria-expanded': String(showTrends),
+                onClick: () => setShowTrends(!showTrends),
+              }, showTrends ? '收起' : '展开'),
+            ),
+            showTrends
+              ? h('div', null,
+                state.keywords.length === 0
+                  ? h('div', { className: 'mr-empty-sm' }, '还没有关键词统计，先跑一轮采集。')
+                  : h('div', { className: 'mr-technical' },
+                    keywordTop.map((row) => h('button', {
+                      key: row.term, type: 'button', className: 'mr-kw', title: '按此关键词过滤素材',
+                      onClick: () => { setFeedQuery(row.term); setFeedCat('all'); setDiscoverMode('all') },
+                    }, h('i', null), row.term, h('b', null, row.count)))),
+                state.keywords.length > 12
+                  ? h('div', { style: { marginTop: 6 } },
+                    h('button', { className: 'mr-btn mini ghost', type: 'button', onClick: () => setShowAllKeywords(!showAllKeywords) },
+                      showAllKeywords ? '只看前 12' : '展开全部 ' + state.keywords.length))
+                  : null,
+                  h('div', { className: 'mr-note', style: { marginTop: 8 } }, '按累计出现次数排序；没有历史对比数据，不能当成上升趋势。'),
+                  h('div', { className: 'mr-h', style: { marginTop: 12 } },
+                    h('h3', null, '事件聚合'), h('span', { className: 'mr-note' }, state.events.length + ' 个')),
+                  state.events.length === 0
+                    ? h('div', { className: 'mr-empty-sm' }, '暂无聚合事件。')
+                    : h('div', { className: 'mr-list' }, state.events.slice(0, 10).map((event) => h('div', { key: event.id, className: 'mr-row' },
+                      h('div', { className: 'mr-row-main' },
+                        h('div', { className: 'mr-row-title clamp2', title: event.title }, event.title),
+                        h('div', { className: 'mr-row-meta' },
+                          h('span', { className: 'mr-status' }, event.count + ' 条相关素材'),
+                          h('span', null, relTime(event.lastSeen)),
+                        ),
+                      ),
+                    ))),
               )
-            }),
+              : null,
+          ),
         )
       }
 
-      /* ---------- 视图：选题中心 ---------- */
+      /* ---------- 视图：我的文章（列表 + 单篇工作区） ---------- */
 
-      const renderTopics = () => {
-        const weights = draftWeights || state.weights
-        const tabs = [
-          ['candidate', '候选', 'candidate'],
-          ['selected', '已选', 'selected'],
-          ['writing', '写作中', 'writing'],
-          ['dropped', '已丢弃', 'dropped'],
-        ]
-        const rows = state.topics.filter((topic) => topic.status === (topicTab === 'selected' ? 'selected' : topicTab))
-        const funnel = state.funnel
-        const steps = [
-          ['全网素材', funnel.raw],
-          ['去重清洗', funnel.deduped],
-          ['关键词过滤', funnel.filtered],
-          ['评分 ≥75', funnel.scored],
-          ['调研候选', funnel.researchCandidates],
-          ['今日已选', funnel.selected],
-        ]
+      const renderArticles = () => {
+        const drafts = state.drafts || []
+        const active = drafts.filter((draft) => draft.status !== 'published')
+        const published = drafts.filter((draft) => draft.status === 'published')
+        const shown = articleFilter === 'active' ? active : articleFilter === 'published' ? published : drafts
         return h('div', null,
-          h('div', { className: 'mr-funnel' }, steps.map(([label, value]) => h('div', { key: label, className: 'mr-step' },
-            h('b', null, value), h('span', null, label),
-          ))),
+          pageHead('我的文章', '每篇文章一个阶段、一个下一步；资料、检查、确认都在文章里完成。'),
+          h('div', { className: 'mr-filters' },
+            h('div', { className: 'mr-chips' },
+              h('button', { type: 'button', className: 'mr-chip', 'data-on': String(articleFilter === 'active'), onClick: () => setArticleFilter('active') }, '进行中 ' + active.length),
+              h('button', { type: 'button', className: 'mr-chip', 'data-on': String(articleFilter === 'all'), onClick: () => setArticleFilter('all') }, '全部 ' + drafts.length),
+              h('button', { type: 'button', className: 'mr-chip', 'data-on': String(articleFilter === 'published'), onClick: () => setArticleFilter('published') }, '已发布 ' + published.length),
+            ),
+            h('span', { className: 'mr-grow' }),
+            h('button', { className: 'mr-btn', type: 'button', onClick: () => goto('discover'), disabled: Boolean(busy) }, '去发现找素材'),
+          ),
+          shown.length === 0
+            ? h('div', { className: 'mr-empty' },
+              h('b', null, articleFilter === 'published' ? '还没有已发布文章' : '还没有文章'),
+              h('span', null, '去「发现」挑一条素材，点「写这篇」开始。'),
+            )
+            : h('div', { className: 'mr-list' }, shown.map((draft) => {
+              const stage = stageOf(draft)
+              const checks = checksOf(draft)
+              const bad = checks.filter((check) => !check.ok).length
+              return h('div', { key: draft.id, className: 'mr-row' },
+                h('div', { className: 'mr-row-main' },
+                  h('button', {
+                    className: 'mr-row-title clamp2', type: 'button', title: draft.title,
+                    style: { background: 'none', border: 0, padding: 0, textAlign: 'left', cursor: 'pointer', width: '100%' },
+                    onClick: () => openArticle(draft),
+                  }, draft.title),
+                  h('div', { className: 'mr-row-meta' },
+                    h('span', { className: 'mr-status', 'data-s': stage.tone }, stage.label),
+                    h('span', null, '下一步：' + stage.next),
+                    h('span', null, fmtTime(draft.updatedAt || draft.createdAt)),
+                    bad ? h('span', { className: 'mr-status', 'data-s': 'review' }, bad + ' 项待处理') : null,
+                  ),
+                ),
+                h('div', { style: { flex: 'none' } },
+                  h('button', { className: 'mr-btn primary', type: 'button', onClick: () => openArticle(draft) }, '打开')),
+              )
+            })),
+        )
+      }
+
+      const renderArticleWorkspace = (draft) => {
+        const stage = stageOf(draft)
+        const checks = checksOf(draft)
+        const bad = checks.filter((check) => !check.ok)
+        const good = checks.filter((check) => check.ok)
+        const html = renderArticle(markdown, { theme, author }).html
+        const topicReview = topicReviewOf(draft)
+        const topic = state.topics.find((row) => row.id === draft.topicId) || null
+        const reports = (state.research || []).filter((row) => row.topicId === draft.topicId)
+        const toggle = (name) => setArtPanel(artPanel === name ? '' : name)
+        const dirtyNow = isDirty()
+
+        const nextStep = () => {
+          if (stage.key === 'drafting' || stage.key === 'rejected') {
+            return h('button', {
+              className: 'mr-btn primary', type: 'button', disabled: Boolean(busy),
+              onClick: () => submitTopicConfirm(draft),
+            }, stage.key === 'rejected' ? '重新提交人工确认' : '提交人工确认')
+          }
+          if (stage.key === 'confirm') {
+            return h('span', { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
+              h('button', { className: 'mr-btn primary', type: 'button', disabled: Boolean(busy), onClick: () => decideTopicInline(draft, 'approved') }, '通过'),
+              h('button', { className: 'mr-btn danger', type: 'button', disabled: Boolean(busy), onClick: () => decideTopicInline(draft, 'rejected') }, '退回'),
+            )
+          }
+          if (stage.key === 'ready') {
+            return h('button', {
+              className: 'mr-btn primary', type: 'button', disabled: Boolean(busy),
+              onClick: () => setDraftStatus(draft.id, 'published'),
+            }, '标记已发布')
+          }
+          if (stage.key === 'conflict') {
+            return h('button', { className: 'mr-btn', type: 'button', onClick: () => setArtPanel('confirm') }, '查看确认记录')
+          }
+          return h('button', { className: 'mr-btn', type: 'button', onClick: () => goto('settings') }, '回填运营数据')
+        }
+
+        return h('div', null,
+          h('button', { className: 'mr-btn mini ghost', type: 'button', style: { marginBottom: 8 }, onClick: () => guardLeave(() => { setDraftId(''); savedRef.current = ''; setSaveState('saved') }) }, '← 所有文章'),
+          h('div', { className: 'mr-pagehead' },
+            h('div', { className: 'mr-pagehead-main' },
+              h('h2', { style: { fontSize: 'var(--mr-fs-sec)', lineHeight: 1.5, overflowWrap: 'break-word' } }, draftTitle || draft.title),
+              h('p', null,
+                h('span', { className: 'mr-status', 'data-s': stage.tone }, stage.label),
+                ' · 下一步：' + stage.next),
+            ),
+            h('div', { className: 'mr-page-actions' },
+              dirtyNow ? h('button', { className: 'mr-btn', type: 'button', onClick: saveDraft, disabled: Boolean(busy) }, saveState === 'saving' ? '保存中…' : '保存修改') : null,
+              nextStep(),
+            ),
+          ),
+          h('div', { className: 'mr-filters' },
+            h('span', { className: 'mr-savebar', 'data-state': saveState, 'aria-live': 'polite' },
+              { saved: '已保存', dirty: '有未保存修改', saving: '保存中…', error: '保存失败' }[saveState] || ''),
+            h('span', { className: 'mr-grow' }),
+            h('button', { className: 'mr-btn mini', type: 'button', onClick: copyArticle }, '复制到公众号'),
+            h('button', { className: 'mr-btn mini', type: 'button', onClick: downloadArticle }, '下载 HTML'),
+          ),
+          h('div', { className: 'mr-chips', style: { marginBottom: 'var(--mr-s3)' } },
+            h('button', { type: 'button', className: 'mr-chip', 'data-on': String(artPanel === 'research'), 'aria-expanded': String(artPanel === 'research'), onClick: () => toggle('research') }, '资料 ' + reports.length),
+            h('button', { type: 'button', className: 'mr-chip', 'data-on': String(artPanel === 'format'), 'aria-expanded': String(artPanel === 'format'), onClick: () => toggle('format') }, '排版'),
+            h('button', { type: 'button', className: 'mr-chip', 'data-on': String(artPanel === 'settings'), 'aria-expanded': String(artPanel === 'settings'), onClick: () => toggle('settings') }, '文章设置'),
+            h('button', { type: 'button', className: 'mr-chip', 'data-on': String(artPanel === 'history'), 'aria-expanded': String(artPanel === 'history'), onClick: () => toggle('history') }, '历史记录'),
+          ),
+          artPanel === 'research'
+            ? h('div', { className: 'mr-card' },
+              h('div', { className: 'mr-h' },
+                h('h4', { style: { margin: 0 } }, '资料准备'),
+                h('span', { className: 'mr-note' }, reports.length + ' 份'),
+                h('span', { className: 'mr-spacer' }),
+                topic ? h('button', { className: 'mr-btn mini', type: 'button', disabled: Boolean(busy), onClick: () => openResearch(topic) }, '抓取 / 更新资料') : null,
+              ),
+              reports.length === 0
+                ? h('div', { className: 'mr-empty-sm' }, '还没有资料包。点「抓取 / 更新资料」会抓原文并抽取结论、数据与局限。')
+                : h('div', { className: 'mr-list' }, reports.map((report) => h('button', {
+                  key: report.id, type: 'button', className: 'mr-row',
+                  style: { textAlign: 'left', width: '100%', cursor: 'pointer' },
+                  onClick: () => viewReport(report),
+                },
+                  h('div', { className: 'mr-row-main' },
+                    h('div', { className: 'mr-row-title clamp2', title: report.titleCn || report.title }, report.titleCn || report.title),
+                    h('div', { className: 'mr-row-meta' },
+                      h('span', null, report.source || '—'),
+                      h('span', null, report.peerReviewed ? '同行评审（来源标记）' : '未确认同行评审'),
+                      h('span', null, fmtTime(report.createdAt)),
+                    ),
+                  ),
+                  h('span', { className: 'mr-link' }, '查看'),
+                ))),
+              reportDetail && reportDetail.topicId === draft.topicId
+                ? h('div', { style: { marginTop: 'var(--mr-s3)' } },
+                  h('div', { className: 'mr-kv' }, h('span', null, '覆盖范围'), h('span', { style: { textAlign: 'right', overflowWrap: 'break-word' } }, reportDetail.coverageNote || '未记录抓取范围，引用前请核对原文。')),
+                  reportDetail.abstractCn ? h('p', { style: { fontSize: 13, lineHeight: 1.75 } }, reportDetail.abstractCn.slice(0, 600)) : null,
+                  h('div', { className: 'mr-note' }, '结论 ' + ((reportDetail.findings || []).length) + ' 条 · 数据 ' + ((reportDetail.dataPoints || []).length) + ' 处 · 局限 ' + ((reportDetail.limitations || []).length) + ' 条（完整内容见「查看」）'),
+                )
+                : null,
+            )
+            : null,
+          artPanel === 'format'
+            ? h('div', { className: 'mr-card' },
+              h('h4', null, '排版与署名'),
+              h('div', { className: 'mr-form' },
+                h('div', { className: 'mr-field' }, h('label', { htmlFor: 'art-theme' }, '排版主题'),
+                  h('select', { id: 'art-theme', className: 'mr-select', value: theme, onChange: (event) => setTheme(event.target.value) },
+                    THEMES.map((row) => h('option', { key: row.id, value: row.id }, row.name)))),
+                h('div', { className: 'mr-field' }, h('label', { htmlFor: 'art-author' }, '署名'),
+                  h('input', { id: 'art-author', className: 'mr-input', value: author, placeholder: '可空', onChange: (event) => setAuthor(event.target.value) })),
+              ),
+              h('div', { className: 'mr-note', style: { marginTop: 8 } }, '主题与署名会被记住；切换只影响预览与导出，不重新生成正文。'),
+            )
+            : null,
+          artPanel === 'settings'
+            ? h('div', { className: 'mr-card' },
+              h('h4', null, '文章设置'),
+              h('div', { className: 'mr-kv' }, h('span', null, '选题'), h('span', { style: { textAlign: 'right', overflowWrap: 'break-word' } }, topic ? (topic.titleCn || topic.title) : '—')),
+              h('div', { className: 'mr-kv' }, h('span', null, '栏目'), h('span', null, (state.columns.find((row) => row.id === draft.column) || {}).name || draft.column)),
+              h('div', { className: 'mr-note', style: { marginTop: 8 } }, '选题与栏目在创建文章时确定，之后不再占用编辑器顶部。'),
+              h('div', { style: { display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' } },
+                h('button', {
+                  className: 'mr-btn mini', type: 'button',
+                  onClick: () => h('span', null) && window.alert && window.alert('重新生成会覆盖当前正文，请先保存或复制需要保留的内容。'),
+                }, '重新生成（会覆盖正文）')),
+            )
+            : null,
+          artPanel === 'history'
+            ? h('div', { className: 'mr-card' },
+              h('h4', null, '历史与审批记录'),
+              h('div', { className: 'mr-kv' }, h('span', null, '创建'), h('span', null, fmtTime(draft.createdAt))),
+              h('div', { className: 'mr-kv' }, h('span', null, '最近修改'), h('span', null, fmtTime(draft.updatedAt))),
+              (state.reviews || []).filter((row) => (row.kind === 'topic' && row.refId === draft.topicId) || (row.kind === 'draft' && row.refId === draft.id)).slice(0, 12).map((row) => h('div', { key: row.id, className: 'mr-kv' },
+                h('span', null, (row.kind === 'topic' ? '选题确认' : '稿件确认') + ' · ' + (row.status === 'pending' ? '待处理' : row.status === 'approved' ? '已通过' : '已退回')),
+                h('span', null, fmtTime(row.decidedAt || row.createdAt)),
+              )),
+            )
+            : null,
+          h('div', { className: 'mr-split', 'data-pane': writePane },
+            h('div', { className: 'mr-editor' },
+              h('div', { className: 'mr-toolbar' },
+                h('b', { style: { fontSize: 12.5, minWidth: 0, overflowWrap: 'break-word' } }, draftTitle || '未命名'),
+                h('span', { className: 'mr-spacer' }),
+                h('div', { className: 'mr-tabs mr-write-tabs', role: 'tablist', 'aria-label': '编辑 / 预览' },
+                  h('button', { type: 'button', role: 'tab', 'aria-selected': String(writePane === 'edit'), 'data-on': String(writePane === 'edit'), onClick: () => setWritePane('edit') }, '编辑'),
+                  h('button', { type: 'button', role: 'tab', 'aria-selected': String(writePane === 'preview'), 'data-on': String(writePane === 'preview'), onClick: () => setWritePane('preview') }, '预览'),
+                ),
+                h('button', { className: 'mr-btn mini', type: 'button', onClick: checkAiTells, disabled: Boolean(busy) }, '表达检查'),
+              ),
+              h('textarea', {
+                value: markdown, spellCheck: false, 'aria-label': '文章正文 Markdown',
+                onChange: (event) => setMarkdown(event.target.value),
+              }),
+            ),
+            h('div', { className: 'mr-preview' },
+              h('div', { className: 'mr-toolbar' },
+                h('span', { className: 'mr-note' }, '预览 · ' + (THEMES.find((row) => row.id === theme) || {}).name),
+                h('span', { style: { flex: 1 } }),
+                h('span', { className: 'mr-status', 'data-s': validate(html).errors.length ? 'review' : 'published' }, validate(html).errors.length ? '平台校验未通过' : '平台校验通过'),
+              ),
+              h('div', { className: 'mr-preview-body' },
+                h('div', { className: 'mr-paper', dangerouslySetInnerHTML: { __html: html } }),
+              ),
+            ),
+          ),
           h('div', { className: 'mr-card' },
-            h('h4', null, '评分权重（确定性启发式，改完立即重算）'),
+            h('div', { className: 'mr-h' },
+              h('h4', { style: { margin: 0 } }, '检查'),
+              bad.length
+                ? h('span', { className: 'mr-status', 'data-s': 'review' }, bad.length + ' 项待处理')
+                : h('span', { className: 'mr-status', 'data-s': 'published' }, '全部通过'),
+            ),
+            bad.length === 0
+              ? h('div', { className: 'mr-empty-sm' }, '自动检查项全部通过。它不能核实事实，发布前仍请核对原文。')
+              : h('div', null, bad.map((check) => h('div', { key: check.label, className: 'mr-check' },
+                h('i', { 'data-bad': 'true' }, '!'),
+                h('b', { style: { width: 76, fontWeight: 600, flex: 'none' } }, check.label),
+                h('span', { style: { color: 'var(--mr-warn)' } }, check.detail),
+              ))),
+            good.length
+              ? h('div', { style: { marginTop: 8 } },
+                h('button', { className: 'mr-btn mini ghost', type: 'button', 'aria-expanded': String(!showChecks), onClick: () => setShowChecks(!showChecks) },
+                  showChecks ? '收起已通过 ' + good.length + ' 项' : '展开已通过 ' + good.length + ' 项'),
+                showChecks ? null : good.map((check) => h('div', { key: check.label, className: 'mr-check' },
+                  h('i', null, '✓'),
+                  h('b', { style: { width: 76, fontWeight: 600, flex: 'none' } }, check.label),
+                  h('span', { style: { color: 'var(--mr-text-3)' } }, check.detail),
+                )))
+              : null,
+          ),
+          h('div', { className: 'mr-card' },
+            h('div', { className: 'mr-h' },
+              h('h4', { style: { margin: 0 } }, '人工确认'),
+              h('span', { className: 'mr-status', 'data-s': stage.tone }, stage.label),
+            ),
+            topicReview
+              ? h('div', null,
+                h('div', { className: 'mr-kv' }, h('span', null, '确认对象'), h('span', null, '选题')),
+                h('div', { className: 'mr-kv' }, h('span', null, '状态'), h('span', null, topicReview.status === 'pending' ? '等待处理' : topicReview.status === 'approved' ? '已通过' : '已退回')),
+                h('div', { className: 'mr-kv' }, h('span', null, '处理人'), h('span', null, topicReview.status === 'pending' ? '—' : (topicReview.decidedBy || '—'))),
+                h('div', { className: 'mr-kv' }, h('span', null, '时间'), h('span', null, fmtTime(topicReview.decidedAt || topicReview.createdAt))),
+                topicReview.decisionNote ? h('div', { className: 'mr-note', style: { marginTop: 6 } }, '意见：' + topicReview.decisionNote) : null,
+              )
+              : h('div', { className: 'mr-empty-sm' }, '还没有提交人工确认。'),
+            h('div', { className: 'mr-note', style: { marginTop: 8 } }, '决定权在人：Agent 只能提交，通过 / 退回只在这里点。发布条件不变——需要该选题有人工通过记录。'),
+            h('div', { style: { display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' } },
+              topicReview && topicReview.status === 'pending'
+                ? h('span', { style: { display: 'flex', gap: 8 } },
+                  h('button', { className: 'mr-btn primary', type: 'button', disabled: Boolean(busy), onClick: () => decideTopicInline(draft, 'approved') }, '通过'),
+                  h('button', { className: 'mr-btn danger', type: 'button', disabled: Boolean(busy), onClick: () => decideTopicInline(draft, 'rejected') }, '退回'),
+                )
+                : (!topicReview || topicReview.status === 'rejected')
+                  ? h('button', { className: 'mr-btn', type: 'button', disabled: Boolean(busy), onClick: () => submitTopicConfirm(draft) }, '提交人工确认')
+                  : h('span', { className: 'mr-note' }, '已通过，可以标记发布。'),
+            ),
+          ),
+        )
+      }
+
+      /* ---------- 视图：设置（信源 / 评分 / 采集记录 / 运营数据） ---------- */
+
+      const renderSettings = () => {
+        const weights = draftWeights || state.weights
+        const funnel = state.funnel
+        const published = state.drafts.filter((draft) => draft.status === 'published')
+        const metricOf = (draft) => (state.metrics || []).find((row) => row.draftId === draft.id) || null
+        const filled = published.filter((draft) => metricOf(draft))
+        const sumOf = (field) => filled.reduce((sum, draft) => sum + ((metricOf(draft)[field] || 0)), 0)
+        const statusLabel = { ok: '成功', empty: '无新增', error: '失败', idle: '未采集' }
+        const statusKey = { ok: 'published', empty: 'idle', error: 'error', idle: 'idle' }
+        const query = srcQuery.trim().toLowerCase()
+        const history = (state.history || []).slice(0, 20)
+        const fieldInput = (draft, field, label) => {
+          const key = draft.id + ':' + field
+          const metric = metricOf(draft)
+          const raw = Object.prototype.hasOwnProperty.call(metricEdit, key)
+            ? metricEdit[key]
+            : (metric && metric[field] !== undefined && metric[field] !== null ? String(metric[field]) : '')
+          return h('div', { className: 'mr-field' },
+            h('label', { htmlFor: 'metric-' + key }, label),
+            h('input', {
+              id: 'metric-' + key, className: 'mr-input', type: 'number', min: 0, placeholder: '未回填',
+              value: raw,
+              onChange: (event) => setMetricEdit(Object.assign({}, metricEdit, { [key]: event.target.value })),
+              onBlur: () => {
+                const next = Object.assign({}, metricEdit)
+                delete next[key]
+                setMetricEdit(next)
+                saveMetrics(draft, { [field]: Number(raw || 0) })
+              },
+            }),
+          )
+        }
+
+        return h('div', null,
+          pageHead('设置', '日常不需要进这里；只在需要时调整信源、评分与查看采集记录。'),
+
+          h('div', { className: 'mr-card' },
+            h('div', { className: 'mr-h' },
+              h('h4', { style: { margin: 0 } }, '信源'),
+              h('span', { className: 'mr-note' }, '启用 ' + stats.sources + '/' + stats.sourcesTotal + ' · 上次采集 ' + (stats.lastCollect ? relTime(stats.lastCollect) : '从未')),
+              h('span', { className: 'mr-spacer' }),
+              h('button', {
+                className: 'mr-btn mini', type: 'button',
+                onClick: () => setSourceForm(Object.assign({}, sourceForm, { open: !sourceForm.open })),
+              }, sourceForm.open ? '收起表单' : '+ 添加信源'),
+            ),
+            sourceForm.open
+              ? h('div', { style: { marginBottom: 'var(--mr-s3)' } },
+                h('div', { className: 'mr-form' },
+                  h('div', { className: 'mr-field' }, h('label', { htmlFor: 'src-name' }, '名称'),
+                    h('input', { id: 'src-name', className: 'mr-input', placeholder: '例如 Nature Medicine', value: sourceForm.name, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { name: event.target.value })) })),
+                  h('div', { className: 'mr-field' }, h('label', { htmlFor: 'src-url' }, 'RSS / API 地址'),
+                    h('input', { id: 'src-url', className: 'mr-input', placeholder: 'https://…', value: sourceForm.url, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { url: event.target.value })) })),
+                  h('div', { className: 'mr-field' }, h('label', { htmlFor: 'src-kind' }, '类型'),
+                    h('select', { id: 'src-kind', className: 'mr-select', value: sourceForm.kind, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { kind: event.target.value })) },
+                      ['rss', 'atom', 'pubmed', 'europepmc', 'biorxiv', 'arxiv', 'hackernews', 'github', 'web', 'clinicaltrials', 'openfda'].map((kind) => h('option', { key: kind, value: kind }, kind)))),
+                  h('div', { className: 'mr-field' }, h('label', { htmlFor: 'src-cat' }, '栏目'),
+                    h('select', { id: 'src-cat', className: 'mr-select', value: sourceForm.category, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { category: event.target.value })) },
+                      categories.map((row) => h('option', { key: row.id, value: row.id }, row.name)))),
+                  h('div', { className: 'mr-field' }, h('label', { htmlFor: 'src-query' }, '查询词（论文类信源用）'),
+                    h('input', { id: 'src-query', className: 'mr-input', placeholder: '可空', value: sourceForm.query, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { query: event.target.value })) })),
+                ),
+                h('div', { style: { display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' } },
+                  h('button', { className: 'mr-btn primary', type: 'button', onClick: addSource, disabled: Boolean(busy) }, '添加并启用'),
+                  h('button', { className: 'mr-btn ghost', type: 'button', onClick: () => setSourceForm(Object.assign({}, sourceForm, { open: false })) }, '取消'),
+                ),
+              )
+              : null,
+            h('div', { className: 'mr-filters' },
+              h('div', { className: 'mr-chips' },
+                [['all', '全部'], ['ok', '成功'], ['empty', '无新增'], ['error', '失败'], ['idle', '未采集']].map(([id, label]) =>
+                  h('button', { key: id, type: 'button', className: 'mr-chip', 'data-on': String(srcStatus === id), onClick: () => setSrcStatus(id) }, label))),
+              h('span', { className: 'mr-grow' }),
+              h('input', {
+                className: 'mr-input', placeholder: '搜索名称 / 地址', value: srcQuery,
+                style: { width: 180, maxWidth: '100%' }, 'aria-label': '搜索信源',
+                onChange: (event) => setSrcQuery(event.target.value),
+              }),
+            ),
+            categories.map((category) => {
+              const all = state.sources.filter((source) => source.category === category.id)
+              const rows = all.filter((source) => {
+                const status = source.lastStatus || 'idle'
+                if (srcStatus !== 'all' && status !== srcStatus) return false
+                if (!query) return true
+                return (String(source.name || '') + ' ' + String(source.url || '') + ' ' + String(source.kind || '')).toLowerCase().includes(query)
+              })
+              if (!all.length || !rows.length) return null
+              const collapsed = Boolean(collapsedCats[category.id])
+              return h('div', { key: category.id, className: 'mr-group', style: { marginBottom: 8 } },
+                h('button', {
+                  className: 'mr-group-head', type: 'button', 'aria-expanded': String(!collapsed),
+                  onClick: () => setCollapsedCats(Object.assign({}, collapsedCats, { [category.id]: !collapsed })),
+                },
+                  h('span', { style: { width: 8, height: 8, borderRadius: 2, background: category.color, flex: 'none' } }),
+                  h('span', null, category.name),
+                  h('span', { className: 'mr-note' }, rows.filter((source) => source.enabled).length + '/' + all.length + ' 启用'),
+                  h('span', { className: 'mr-spacer' }),
+                  h('span', { className: 'mr-note' }, collapsed ? '展开' : '收起'),
+                ),
+                collapsed ? null : rows.map((source) => {
+                  const status = source.lastStatus || 'idle'
+                  const testing = busySource === source.id
+                  return h('div', { key: source.id, className: 'mr-srcrow', 'data-off': String(!source.enabled) },
+                    h('input', { type: 'checkbox', checked: Boolean(source.enabled), 'aria-label': '启用 ' + source.name, onChange: () => toggleSource(source) }),
+                    h('div', { style: { minWidth: 0 } },
+                      h('div', { className: 'mr-srcname' }, source.name),
+                      h('div', { className: 'mr-srcmeta' },
+                        h('span', { className: 'mr-tag' }, source.kind),
+                        h('span', { className: 'mr-status', 'data-s': statusKey[status] || 'idle' },
+                          status === 'ok' ? '成功 +' + source.lastCount : statusLabel[status] || status),
+                        h('span', null, source.lastRun ? relTime(source.lastRun) : '从未采集'),
+                        source.lastError ? h('span', { title: source.lastError, style: { color: 'var(--mr-danger)', overflowWrap: 'break-word' } }, source.lastError.slice(0, 60)) : null,
+                      ),
+                    ),
+                    h('div', { style: { display: 'flex', gap: 6, flex: 'none', alignItems: 'center' } },
+                      h('button', {
+                        className: 'mr-btn mini', type: 'button', disabled: testing || Boolean(busy), 'data-loading': String(testing),
+                        onClick: async () => { setBusySource(source.id); try { await testSource(source) } finally { setBusySource('') } },
+                      }, testing ? '测试中…' : '测试'),
+                      h('button', {
+                        className: 'mr-btn mini ghost', type: 'button', 'aria-label': '删除 ' + source.name,
+                        onClick: () => {
+                          const ok = typeof window === 'undefined' || typeof window.confirm !== 'function' ? true : window.confirm('删除信源「' + source.name + '」？已采集的历史素材不受影响。')
+                          if (ok) deleteSource(source)
+                        },
+                      }, '删除'),
+                    ),
+                  )
+                }),
+              )
+            }),
+            h('div', { style: { display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' } },
+              h('button', {
+                className: 'mr-btn', type: 'button',
+                title: '重置为内置信源列表（会移除手动添加的信源）',
+                onClick: () => {
+                  const ok = typeof window === 'undefined' || typeof window.confirm !== 'function' ? true : window.confirm('「恢复内置信源」会把信源列表重置为内置列表，你手动添加的信源会被移除。继续？')
+                  if (ok) resetSources()
+                },
+              }, '恢复内置信源'),
+            ),
+          ),
+
+          h('div', { className: 'mr-card' },
+            h('div', { className: 'mr-h' },
+              h('h4', { style: { margin: 0 } }, '评分配置'),
+              h('span', { className: 'mr-note' }, '确定性启发式，改完立即重算'),
+            ),
             h('div', { className: 'mr-weights' },
               Object.entries(weights).map(([key, value]) => h('div', { key, className: 'mr-weight' },
                 h('label', null, { reach: '传播潜力', innovation: '创新程度', credibility: '信息可信度', freshness: '时效性', fit: '账号契合', differentiation: '内容差异' }[key] || key),
                 h('input', {
-                  type: 'range', min: 0, max: 40, value,
+                  type: 'range', min: 0, max: 40, value, 'aria-label': key,
                   onChange: (event) => setDraftWeights(Object.assign({}, weights, { [key]: Number(event.target.value) })),
                 }),
                 h('b', null, value),
               )),
             ),
-            h('button', { className: 'mr-btn mini', onClick: applyWeights }, '应用并重新评分'),
+            h('div', { style: { display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap', alignItems: 'center' } },
+              h('button', { className: 'mr-btn mini primary', type: 'button', onClick: applyWeights, disabled: Boolean(busy), 'data-loading': String(busy === '重新评分') }, '应用并重新评分'),
+              h('span', { className: 'mr-note' }, '不影响已通过的人工审查。'),
+            ),
+            h('div', { className: 'mr-funnel', style: { marginTop: 'var(--mr-s3)' } },
+              h('div', { className: 'mr-step' }, h('b', null, funnel.raw), h('span', null, '全网素材')),
+              h('div', { className: 'mr-step' }, h('b', null, funnel.deduped), h('span', null, '去重后')),
+              h('div', { className: 'mr-step' }, h('b', null, funnel.filtered), h('span', null, '评分 ≥60')),
+              h('div', { className: 'mr-step' }, h('b', null, funnel.scored), h('span', null, '评分 ≥75')),
+              h('div', { className: 'mr-step' }, h('b', null, funnel.researchCandidates), h('span', null, '调研候选 ≥80')),
+              h('div', { className: 'mr-step' }, h('b', null, funnel.selected), h('span', null, '已选题（选题级）')),
+            ),
+            h('div', { className: 'mr-note', style: { marginTop: 6 } }, '口径：前五项按素材综合分阈值统计；「已选题」是选题级计数。'),
           ),
-          h('div', { className: 'mr-chips' }, tabs.map(([id, label]) => h('button', {
-            key: id, className: 'mr-chip', 'data-on': String(topicTab === id),
-            onClick: () => setTopicTab(id),
-          }, label + ' ' + state.topics.filter((topic) => topic.status === id).length))),
-          rows.length === 0
-            ? h('div', { className: 'mr-empty' }, '这个分组还没有选题。先在「资讯」里挑素材，或等采集后自动评分。')
-            : rows.map((topic) => h('div', { key: topic.id, className: 'mr-row' },
-              h('div', { className: 'mr-score', 'data-tone': scoreTone(topic.score) },
-                h('b', null, Math.round(topic.score || 0)), h('span', null, '分')),
-              h('div', { className: 'mr-row-main' },
-                h('div', { className: 'mr-row-title' }, topic.titleCn || topic.title),
-                h('div', { className: 'mr-row-meta' },
-                  h('span', { style: { color: categoryColor(topic.category) } }, categoryName(topic.category)),
-                  h('span', null, topic.source || '—'),
-                  h('span', null, fmtTime(topic.createdAt)),
-                  topic.note ? h('span', null, topic.note) : null,
-                ),
-                topic.breakdown ? h('div', { className: 'mr-metrics', style: { marginTop: 8, maxWidth: 360 } },
-                  Object.entries(topic.breakdown).map(([key, value]) => h('div', { key, className: 'mr-metric' },
-                    h('span', null, { reach: '传播', innovation: '创新', credibility: '可信', freshness: '时效', fit: '契合', differentiation: '差异' }[key] || key),
-                    h('div', { className: 'mr-bar' }, h('i', { style: { width: value + '%' } })),
-                    h('b', null, value),
-                  )),
-                ) : null,
-              ),
-              h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6 } },
-                h('button', { className: 'mr-btn mini', onClick: () => openResearch(topic) }, '深度调研'),
-                h('button', { className: 'mr-btn mini', onClick: () => generateDraft(topic.id) }, '生成初稿'),
-                topic.status === 'candidate'
-                  ? h('button', { className: 'mr-btn mini primary', onClick: () => toggleTopic(topic, 'select') }, '选中')
-                  : h('button', { className: 'mr-btn mini', onClick: () => toggleTopic(topic, 'restore') }, '恢复候选'),
-              ),
-            )),
-        )
-      }
 
-      /* ---------- 视图：深度调研 ---------- */
-
-      const renderResearch = () => {
-        const reports = state.research
-        return h('div', { className: 'mr-split' },
-          h('div', { className: 'mr-pane side' },
-            h('div', { className: 'mr-h' }, h('h3', null, '调研资料包'), h('span', { className: 'mr-note' }, reports.length + ' 份')),
-            reports.length === 0
-              ? h('div', { className: 'mr-empty' }, '还没有调研包。在「选题」里点「深度调研」会抓原文并抽取事实。')
-              : reports.map((report) => h('div', {
-                key: report.id,
-                className: 'mr-row',
-                style: reportId === report.id ? { borderColor: '#059669', background: 'rgba(5,150,105,.05)' } : null,
-                onClick: () => { setReportId(report.id); viewReport(report) },
-              }, h('div', { className: 'mr-row-main' },
-                h('div', { className: 'mr-row-title' }, (report.titleCn || report.title).slice(0, 90)),
-                h('div', { className: 'mr-row-meta' },
-                  h('span', null, report.source),
-                  h('span', null, report.peerReviewed ? '同行评审（来源标记）' : '未确认同行评审'),
-                  h('span', null, fmtTime(report.createdAt)),
-                ),
-              ))),
+          h('div', { className: 'mr-card' },
+            h('div', { className: 'mr-h' },
+              h('h4', { style: { margin: 0 } }, '采集记录'),
+              h('span', { className: 'mr-note' }, state.history.length + ' 轮'),
+            ),
+            history.length === 0
+              ? h('div', { className: 'mr-empty-sm' }, '还没有采集记录。')
+              : h('table', { className: 'mr-table' },
+                h('thead', null, h('tr', null, h('th', null, '时间'), h('th', null, '新增'), h('th', null, '信源'), h('th', null, '失败'))),
+                h('tbody', null, history.map((row, index) => h('tr', { key: index },
+                  h('td', null, fmtTime(row.at)),
+                  h('td', null, '+' + row.added),
+                  h('td', null, row.sources),
+                  h('td', null, row.errors ? h('span', { className: 'mr-status', 'data-s': 'error' }, row.errors + ' 个失败') : '0'),
+                ))),
+              ),
           ),
-          h('div', { className: 'mr-pane' },
-            reportDetail
+
+          h('div', { className: 'mr-card' },
+            h('div', { className: 'mr-h' },
+              h('h4', { style: { margin: 0 } }, '运营数据'),
+              h('span', { className: 'mr-note' }, '次级入口'),
+              h('span', { className: 'mr-spacer' }),
+              h('button', {
+                className: 'mr-btn mini', type: 'button', 'aria-expanded': String(artPanel === 'analytics'),
+                onClick: () => setArtPanel(artPanel === 'analytics' ? '' : 'analytics'),
+              }, artPanel === 'analytics' ? '收起' : '展开'),
+            ),
+            artPanel === 'analytics'
               ? h('div', null,
-                h('div', { className: 'mr-card' },
-                  h('h4', null, reportDetail.title),
-                  h('div', { className: 'mr-row-meta', style: { marginBottom: 8 } },
-                    h('span', { className: 'mr-status' }, reportDetail.peerReviewed ? '同行评审（来源标记）' : '未确认同行评审'),
-                    h('span', null, reportDetail.source),
-                    reportDetail.doi ? h('span', null, 'DOI ' + reportDetail.doi) : null,
-                    reportDetail.fetchError ? h('span', { style: { color: '#b45309' } }, '原文抓取：' + reportDetail.fetchError) : null,
-                  ),
-                  h('p', { style: { fontSize: 12, lineHeight: 1.8 } }, reportDetail.coverageNote || '历史资料包未记录抓取范围，引用前请核对原文。'),
-                  reportDetail.abstractCn
-                    ? h('p', { style: { fontSize: 12, lineHeight: 1.8, margin: '0 0 8px', fontWeight: 550 } }, '中文：' + reportDetail.abstractCn.slice(0, 800))
-                    : null,
-                  reportDetail.abstract ? h('p', { style: { fontSize: 11.5, lineHeight: 1.7, margin: 0, color: 'var(--dsw-alias-label-secondary,#8b93a0)' } }, reportDetail.abstract.slice(0, 1200)) : h('p', { style: { fontSize: 12 } }, '（无摘要，建议手动打开原文）'),
+                h('div', { className: 'mr-funnel' },
+                  h('div', { className: 'mr-step' }, h('b', null, published.length), h('span', null, '已发布')),
+                  h('div', { className: 'mr-step' }, h('b', null, filled.length), h('span', null, '已回填')),
+                  h('div', { className: 'mr-step' }, h('b', null, filled.length ? sumOf('reads') : '未回填'), h('span', null, '总阅读')),
+                  h('div', { className: 'mr-step' }, h('b', null, filled.length ? sumOf('likes') : '未回填'), h('span', null, '总点赞')),
                 ),
-                h('div', { className: 'mr-grid2' },
-                  h('div', { className: 'mr-card' },
-                    h('h4', null, '可核查的关键结论'),
-                    reportDetail.findings && reportDetail.findings.length
-                      ? reportDetail.findings.map((finding, index) => h('p', { key: index, style: { margin: '0 0 8px', fontSize: 11.5, lineHeight: 1.7 } },
-                        '· ' + ((reportDetail.findingsCn && reportDetail.findingsCn[index]) || finding),
-                        reportDetail.findingsCn && reportDetail.findingsCn[index]
-                          ? h('span', { style: { display: 'block', color: 'var(--dsw-alias-label-secondary,#8b93a0)', fontSize: 10.5 } }, finding)
-                          : null,
-                      ))
-                      : h('p', { style: { fontSize: 11.5, color: '#8b93a0' } }, '摘要不足，建议打开原文补充。'),
-                  ),
-                  h('div', { className: 'mr-card' },
-                    h('h4', null, '关键数据（引用前核对）'),
-                    reportDetail.dataPoints && reportDetail.dataPoints.length
-                      ? reportDetail.dataPoints.map((point, index) => h('p', { key: index, style: { margin: '0 0 8px', fontSize: 11.5, lineHeight: 1.7 } }, '· ' + point))
-                      : h('p', { style: { fontSize: 11.5, color: '#8b93a0' } }, '未抽取到数字。'),
-                  ),
-                ),
-                h('div', { className: 'mr-card' },
-                  h('h4', null, '局限与不确定性（必须写进文章）'),
-                  reportDetail.limitations && reportDetail.limitations.length
-                    ? reportDetail.limitations.map((point, index) => h('p', { key: index, style: { margin: '0 0 8px', fontSize: 11.5, lineHeight: 1.7 } },
-                      '· ' + ((reportDetail.limitationsCn && reportDetail.limitationsCn[index]) || point),
-                      reportDetail.limitationsCn && reportDetail.limitationsCn[index]
-                        ? h('span', { style: { display: 'block', color: 'var(--dsw-alias-label-secondary,#8b93a0)', fontSize: 10.5 } }, point)
-                        : null,
-                    ))
-                    : h('p', { style: { fontSize: 11.5, color: '#8b93a0' } }, '原文未提取到明确的局限性表述，请人工补充。'),
-                ),
-                h('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
-                  h('button', { className: 'mr-btn', onClick: copyPrompt }, '复制调研包为提示词'),
-                  h('button', { className: 'mr-btn primary', onClick: () => { const topic = state.topics.find((row) => row.id === reportDetail.topicId); if (topic) generateDraft(topic.id) } }, '生成文章初稿'),
-                  reportDetail.url ? h('a', { className: 'mr-btn', href: reportDetail.url, target: '_blank', rel: 'noreferrer' }, '打开原文 ↗') : null,
-                ),
-              )
-              : h('div', { className: 'mr-empty' }, '选择左侧一份调研包查看证据、数据和局限。'),
-          ),
-        )
-      }
-
-      /* ---------- 视图：文章创作 ---------- */
-
-      const renderWrite = () => {
-        const selected = state.topics.filter((topic) => topic.status === 'selected' || topic.status === 'writing' || topic.status === 'candidate')
-        const effectivePick = pickTopic || firstTopic()
-        const html = draftId ? renderArticle(markdown, { theme, author }).html : ''
-        const checks = draftId ? reviewChecks(markdown, html) : []
-        const currentDraft = (state.drafts || []).find((row) => row.id === draftId) || null
-        // 2026-11-30 用户决定：只审选题。发布许可 = 该稿所属选题有人工通过记录。
-        const topicApproved = (state.reviews || [])
-          .filter((row) => row.kind === 'topic' && row.refId === (currentDraft && currentDraft.topicId) && row.status === 'approved')
-          .pop()
-        const canPublish = Boolean(topicApproved)
-        return h('div', null,
-          h('div', { className: 'mr-card', style: { display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', padding: '10px 14px' } },
-            h('span', { className: 'mr-note' }, '选题'),
-            h('select', { className: 'mr-select', value: effectivePick, onChange: (event) => setPickTopic(event.target.value), style: { maxWidth: 300 } },
-              h('option', { value: '' }, '— 选择选题 —'),
-              selected.map((topic) => h('option', { key: topic.id, value: topic.id }, (topic.status === 'selected' ? '★ ' : '') + topic.title.slice(0, 70))),
-            ),
-            h('span', { className: 'mr-note' }, '栏目'),
-            h('select', { className: 'mr-select', value: column, onChange: (event) => setColumn(event.target.value) },
-              state.columns.map((row) => h('option', { key: row.id, value: row.id }, row.name)),
-            ),
-            h('span', { className: 'mr-note' }, '主题'),
-            h('select', { className: 'mr-select', value: theme, onChange: (event) => setTheme(event.target.value) },
-              THEMES.map((row) => h('option', { key: row.id, value: row.id }, row.name)),
-            ),
-            h('span', { className: 'mr-note' }, '署名'),
-            h('input', { className: 'mr-input', value: author, placeholder: '可空', style: { width: 96 }, onChange: (event) => setAuthor(event.target.value) }),
-            h('button', { className: 'mr-btn primary', onClick: () => generateDraft(effectivePick || undefined) }, draftId ? '按当前设置重新生成' : '生成初稿'),
-            draftId ? h('button', { className: 'mr-btn', onClick: saveDraft }, '保存草稿') : null,
-          ),
-          !draftId
-            ? h('div', { className: 'mr-empty' },
-              h('div', null, '选一条选题，点「生成初稿」'),
-              h('div', { style: { fontSize: 11 } }, '初稿只重组调研包里已有的事实，没有证据的地方会写【待补】。'))
-            : h('div', null,
-              h('div', { className: 'mr-split' },
-                h('div', { className: 'mr-editor' },
-                  h('div', { className: 'mr-toolbar' },
-                    h('b', { style: { fontSize: 12 } }, draftTitle || '未命名'),
-                    h('span', { className: 'mr-spacer', style: { flex: 1 } }),
-                    h('button', { className: 'mr-btn mini', onClick: checkAiTells }, '表达检查'),
-                    h('button', { className: 'mr-btn mini', onClick: copyArticle }, '复制到公众号'),
-                    h('button', { className: 'mr-btn mini', onClick: downloadArticle }, '下载 HTML'),
-                  ),
-                  h('textarea', {
-                    value: markdown, spellCheck: false,
-                    onChange: (event) => setMarkdown(event.target.value),
-                  }),
-                ),
-                h('div', { className: 'mr-preview' },
-                  h('div', { className: 'mr-toolbar' },
-                    h('span', { className: 'mr-note' }, '预览 · ' + (THEMES.find((row) => row.id === theme) || {}).name),
-                    h('span', { style: { flex: 1 } }),
-                    h('span', { className: 'mr-note' }, validate(html).errors.length ? '校验未通过' : '校验通过'),
-                  ),
-                  h('div', { className: 'mr-preview-body' },
-                    h('div', { className: 'mr-paper', dangerouslySetInnerHTML: { __html: html } }),
-                  ),
-                ),
-              ),
-              h('div', { className: 'mr-card', style: { marginTop: 12 } },
-                h('h4', null, '发布前审核清单'),
-                h('p', { className: 'mr-note' }, '自动检查不能核实事实。请确认资料覆盖范围、数字口径、标题与结尾的推断边界；发布稿须处理待补，工具推荐须说明是否实际运行。'),
-                aiTells
-                  ? h('div', { className: 'mr-check' },
-                    h('i', null, '·'),
-                    h('b', { style: { width: 74, fontWeight: 600 } }, '风格参考'),
-                    h('span', { style: { color: 'var(--dsw-alias-label-secondary,#6b7280)' } },
-                      aiTells.score + ' 分（' + aiTells.level + '）· 命中 ' + aiTells.total + ' 处 · ' +
-                      (aiTells.hits || []).slice(0, 3).map((hit) => hit.label + '×' + hit.count).join('、')),
-                  )
-                  : null,
-                checks.map((check) => h('div', { key: check.label, className: 'mr-check' },
-                  h('i', { 'data-bad': String(!check.ok) }, check.ok ? '✓' : '!'),
-                  h('b', { style: { width: 74, fontWeight: 600 } }, check.label),
-                  h('span', { style: { color: 'var(--dsw-alias-label-secondary,#6b7280)' } }, check.detail),
-                )),
-                h('div', { style: { display: 'flex', gap: 8, marginTop: 10 } },
-                  h('button', { className: 'mr-btn mini', onClick: () => setDraftStatus(draftId, 'review') }, '提交审核'),
-                  h('button', { className: 'mr-btn mini', onClick: () => setView('review') }, '去「审查」'),
-                  canPublish
-                    ? h('button', { className: 'mr-btn mini primary', onClick: () => setDraftStatus(draftId, 'published') }, '标记已发布')
-                    : h('span', { className: 'mr-note' }, '发布需选题已在「审查」里由人通过'),
-                ),
-              ),
-            ),
-        )
-      }
-
-
-      /* ---------- 视图：人工审查 ---------- */
-
-      const renderReview = () => {
-        const reviews = state.reviews || []
-        const pending = reviews.filter((row) => row.status === 'pending')
-        const done = reviews.filter((row) => row.status !== 'pending').slice(0, 30)
-        const kindLabel = { topic: '选题', research: '调研', draft: '草稿' }
-        const decide = (row, decision) => run('审查', async () => {
-          const data = await api('/review', { action: 'decide', id: row.id, decision })
-          applyState(data.state)
-          setReviewDetail(null)
-          flash(decision === 'approved' ? '已通过，可以继续下一步' : '已退回，请按意见修改')
-        })
-        const openReview = (row) => run('读取审查内容', async () => {
-          const data = await api('/review', { action: 'view', id: row.id })
-          setReviewDetail(data.review)
-        })
-        return h('div', null,
-          h('div', { className: 'mr-card', style: { padding: '10px 14px' } },
-            h('div', { className: 'mr-row-meta' },
-              h('b', { style: { fontSize: 12 } }, '人工审查队列'),
-              h('span', { className: 'mr-note' }, '待审 ' + pending.length + ' · 已处理 ' + done.length),
-              h('span', { style: { flex: 1 } }),
-              h('span', { className: 'mr-note' }, 'Agent 只能提交，通过/退回只有人在这里点'),
-            ),
-          ),
-          pending.length === 0 && done.length === 0
-            ? h('div', { className: 'mr-empty' }, '审查队列是空的。Agent 选中选题、生成调研或初稿后会自动送审到这里。')
-            : h('div', { className: 'mr-split' },
-              h('div', { className: 'mr-pane' },
-                pending.length
-                  ? h('div', null,
-                    h('div', { className: 'mr-h' }, h('h3', null, '待审查'), h('span', { className: 'mr-note' }, pending.length + ' 项')),
-                    pending.map((row) => h('div', { key: row.id, className: 'mr-row', style: reviewDetail && reviewDetail.id === row.id ? { borderColor: '#059669', background: 'rgba(5,150,105,.05)' } : null },
-                      h('div', { className: 'mr-score', 'data-tone': row.kind === 'draft' ? 'warm' : 'high' },
-                        h('b', { style: { fontSize: 11 } }, kindLabel[row.kind] || row.kind),
-                      ),
+                published.length === 0
+                  ? h('div', { className: 'mr-empty-sm' }, '还没有已发布文章。标记已发布后在这里回填数据。')
+                  : h('div', { className: 'mr-list', style: { marginTop: 'var(--mr-s3)' } }, published.map((draft) => {
+                    const metric = metricOf(draft)
+                    return h('div', { key: draft.id, className: 'mr-row' },
                       h('div', { className: 'mr-row-main' },
-                        h('div', { className: 'mr-row-title', onClick: () => openReview(row) }, row.title),
+                        h('div', { className: 'mr-row-title clamp2', title: draft.title }, draft.title),
                         h('div', { className: 'mr-row-meta' },
-                          h('span', null, row.summary),
-                          h('span', null, fmtTime(row.createdAt)),
-                          row.note ? h('span', null, row.note) : null,
+                          h('span', { className: 'mr-status', 'data-s': metric ? 'published' : 'idle' }, metric ? '已回填' : '未回填'),
+                          h('span', null, fmtTime(draft.updatedAt || draft.createdAt)),
                         ),
                       ),
-                      h('button', { className: 'mr-btn mini', onClick: () => openReview(row) }, '查看'),
-                      h('button', { className: 'mr-btn mini primary', onClick: () => decide(row, 'approved') }, '通过'),
-                      h('button', { className: 'mr-btn mini danger', onClick: () => decide(row, 'rejected') }, '退回'),
-                    )),
-                  )
-                  : null,
-                done.length
-                  ? h('div', { style: { marginTop: 18 } },
-                    h('div', { className: 'mr-h' }, h('h3', null, '处理记录')),
-                    done.map((row) => h('div', { key: row.id, className: 'mr-row', onClick: () => openReview(row) },
-                      h('div', { className: 'mr-row-main' },
-                        h('div', { className: 'mr-row-title' }, row.title),
-                        h('div', { className: 'mr-row-meta' },
-                          h('span', { className: 'mr-status', 'data-s': row.status === 'approved' ? 'approved' : 'review' }, row.status === 'approved' ? '已通过' : '已退回'),
-                          h('span', null, kindLabel[row.kind] || row.kind),
-                          h('span', null, fmtTime(row.decidedAt)),
-                          row.decisionNote ? h('span', null, row.decisionNote) : null,
+                      h('div', { className: 'mr-row-main', style: { maxWidth: 300 } },
+                        h('div', { className: 'mr-grid2' },
+                          fieldInput(draft, 'reads', '阅读'),
+                          fieldInput(draft, 'likes', '点赞'),
+                          fieldInput(draft, 'shares', '分享'),
+                          fieldInput(draft, 'saves', '收藏'),
                         ),
                       ),
-                    )),
-                  )
-                  : null,
-              ),
-              h('div', { className: 'mr-pane side' },
-                reviewDetail
-                  ? h('div', { className: 'mr-card' },
-                    h('h4', null, reviewDetail.title),
-                    h('div', { className: 'mr-row-meta', style: { marginBottom: 8 } },
-                      h('span', { className: 'mr-status' }, kindLabel[reviewDetail.kind] || reviewDetail.kind),
-                      h('span', { className: 'mr-status', 'data-s': reviewDetail.status === 'approved' ? 'approved' : reviewDetail.status === 'rejected' ? 'review' : '' }, reviewDetail.status === 'pending' ? '待审' : reviewDetail.status === 'approved' ? '已通过' : '已退回'),
-                      h('span', null, fmtTime(reviewDetail.createdAt)),
-                    ),
-                    h('div', { style: { maxHeight: 420, overflow: 'auto', border: '1px solid var(--dsw-alias-border-l1,#e6e8ec)', borderRadius: 8, padding: '10px 12px', background: 'var(--dsw-alias-bg-layer-2,#fafbfc)', fontSize: 11.5, lineHeight: 1.75, whiteSpace: 'pre-wrap' } },
-                      String(reviewDetail.content || '').slice(0, 8000)),
-                    reviewDetail.status === 'pending'
-                      ? h('div', { style: { display: 'flex', gap: 8, marginTop: 10 } },
-                        h('button', { className: 'mr-btn mini primary', onClick: () => decide(reviewDetail, 'approved') }, '通过'),
-                        h('button', { className: 'mr-btn mini danger', onClick: () => decide(reviewDetail, 'rejected') }, '退回'),
-                      )
-                      : h('div', { className: 'mr-note', style: { marginTop: 8 } }, '处理人：' + (reviewDetail.decidedBy || '—') + (reviewDetail.decisionNote ? ' · ' + reviewDetail.decisionNote : '')),
-                  )
-                  : h('div', { className: 'mr-empty' }, '点左侧任意一项查看内容再决定。'),
-              ),
-            ),
-        )
-      }
-
-      /* ---------- 视图：文章管理 ---------- */
-
-
-      const renderDrafts = () => {
-        const drafts = state.drafts
-        return h('div', null,
-          h('div', { className: 'mr-h' }, h('h3', null, '文章草稿'), h('span', { className: 'mr-note' }, drafts.length + ' 篇')),
-          drafts.length === 0
-            ? h('div', { className: 'mr-empty' }, '还没有草稿。去「创作」生成第一篇。')
-            : drafts.map((draft) => {
-              const html = renderArticle(draft.markdown, { theme: draft.theme || 'moyu-green', author }).html
-              const checks = reviewChecks(draft.markdown, html)
-              const bad = checks.filter((check) => !check.ok).length
-              const review = (state.reviews || []).find((row) => row.kind === 'draft' && row.refId === draft.id)
-              const approvedNow = Boolean(review && review.status === 'approved' && review.decidedAt && new Date(review.decidedAt) >= new Date(draft.updatedAt || draft.createdAt))
-              return h('div', { key: draft.id, className: 'mr-row' },
-                h('div', { className: 'mr-row-main' },
-                  h('div', { className: 'mr-row-title', onClick: () => openDraft(draft) }, draft.title),
-                  h('div', { className: 'mr-row-meta' },
-                    h('span', { className: 'mr-status', 'data-s': draft.status }, { draft: '草稿', review: '待审', approved: '已通过', published: '已发布' }[draft.status] || draft.status),
-                    h('span', null, (state.columns.find((row) => row.id === draft.column) || {}).name || draft.column),
-                    h('span', null, (THEMES.find((row) => row.id === draft.theme) || {}).name || draft.theme),
-                    h('span', null, fmtTime(draft.updatedAt || draft.createdAt)),
-                    h('span', { style: { color: bad ? '#b45309' : '#047857' } }, bad ? bad + ' 项待处理' : '审核项通过'),
-                  ),
-                ),
-                h('div', { style: { display: 'flex', gap: 6 } },
-                  h('button', { className: 'mr-btn mini', onClick: () => openDraft(draft) }, '编辑/排版'),
-                  h('button', { className: 'mr-btn mini', onClick: () => setView('review') }, review ? '查看审查' : '去审查'),
-                  draft.status === 'published'
-                    ? null
-                    : approvedNow
-                      ? h('button', { className: 'mr-btn mini primary', onClick: () => setDraftStatus(draft.id, 'published') }, '发布')
-                      : h('span', { className: 'mr-note' }, '待人工审查'),
-                ),
+                    )
+                  })),
               )
-            }),
-        )
-      }
-
-      /* ---------- 视图：热点雷达 ---------- */
-
-      const renderRadar = () => {
-        const max = Math.max(1, ...state.keywords.map((row) => row.count))
-        return h('div', null,
-          h('div', { className: 'mr-card' },
-            h('h4', null, '高频技术名词（近 4000 条素材窗口）'),
-            h('div', { className: 'mr-technical' },
-              state.keywords.map((row) => h('button', {
-                key: row.term, className: 'mr-kw', title: '按此关键词过滤资讯',
-                onClick: () => { setFeedQuery(row.term); setFeedCat('all'); setView('feed') },
-              }, h('i', null), row.term, h('b', null, row.count))),
-            ),
+              : null,
           ),
-          h('div', { className: 'mr-split' },
-            h('div', { className: 'mr-pane' },
-              h('div', { className: 'mr-h' }, h('h3', null, '话题热度'), h('span', { className: 'mr-note' }, '按出现次数排序')),
-              state.keywords.slice(0, 20).map((row) => h('div', { key: row.term, className: 'mr-metric', style: { marginBottom: 8 } },
-                h('span', { style: { width: 120 } }, row.term),
-                h('div', { className: 'mr-bar' }, h('i', { style: { width: Math.round((row.count / max) * 100) + '%' } })),
-                h('b', { style: { width: 30 } }, row.count),
-              )),
-            ),
-            h('div', { className: 'mr-pane side' },
-              h('div', { className: 'mr-h' }, h('h3', null, '事件聚合'), h('span', { className: 'mr-note' }, state.events.length + ' 个')),
-              state.events.slice(0, 14).map((event) => h('div', { key: event.id, className: 'mr-card', style: { padding: '10px 12px', marginBottom: 8 } },
-                h('div', { style: { fontSize: 12, fontWeight: 600, lineHeight: 1.5 } }, event.title.slice(0, 80)),
-                h('div', { className: 'mr-row-meta' },
-                  h('span', null, event.count + ' 条相关'),
-                  h('span', null, relTime(event.lastSeen)),
-                  (event.keywords || []).slice(0, 3).map((tag) => h('span', { key: tag, className: 'mr-tag' }, tag)),
-                ),
-              )),
-            ),
-          ),
-        )
-      }
-
-      /* ---------- 视图：信源管理 ---------- */
-
-      const renderSources = () => {
-        return h('div', null,
-          h('div', { className: 'mr-h' },
-            h('h3', null, '信源管理'),
-            h('span', { className: 'mr-note' }, '启用 ' + stats.sources + '/' + stats.sourcesTotal + ' · 上次采集 ' + (stats.lastCollect ? relTime(stats.lastCollect) : '从未')),
-            h('span', { style: { flex: 1 } }),
-            h('button', { className: 'mr-btn mini', onClick: resetSources }, '恢复内置信源'),
-            h('button', { className: 'mr-btn mini primary', onClick: () => setSourceForm(Object.assign({}, sourceForm, { open: !sourceForm.open })) }, '+ 添加信源'),
-          ),
-          sourceForm.open ? h('div', { className: 'mr-card' },
-            h('div', { className: 'mr-grid2' },
-              h('input', { className: 'mr-input', placeholder: '名称', value: sourceForm.name, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { name: event.target.value })) }),
-              h('input', { className: 'mr-input', placeholder: 'RSS / API 地址', value: sourceForm.url, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { url: event.target.value })) }),
-              h('select', { className: 'mr-select', value: sourceForm.kind, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { kind: event.target.value })) },
-                ['rss', 'atom', 'pubmed', 'europepmc', 'biorxiv', 'arxiv', 'hackernews', 'github', 'web', 'clinicaltrials', 'openfda'].map((kind) => h('option', { key: kind, value: kind }, kind)),
-              ),
-              h('select', { className: 'mr-select', value: sourceForm.category, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { category: event.target.value })) },
-                categories.map((row) => h('option', { key: row.id, value: row.id }, row.name)),
-              ),
-              h('input', { className: 'mr-input', placeholder: '查询词（论文类信源用）', value: sourceForm.query, onChange: (event) => setSourceForm(Object.assign({}, sourceForm, { query: event.target.value })) }),
-            ),
-            h('div', { style: { display: 'flex', gap: 8, marginTop: 10 } },
-              h('button', { className: 'mr-btn primary', onClick: addSource }, '添加并启用'),
-              h('button', { className: 'mr-btn ghost', onClick: () => setSourceForm(Object.assign({}, sourceForm, { open: false })) }, '取消'),
-            ),
-          ) : null,
-          categories.map((category) => {
-            const rows = state.sources.filter((source) => source.category === category.id)
-            if (!rows.length) return null
-            return h('div', { key: category.id, style: { marginBottom: 14 } },
-              h('div', { className: 'mr-row-meta', style: { marginBottom: 6 } },
-                h('b', { style: { color: category.color, fontSize: 11.5 } }, category.name),
-                h('span', null, rows.filter((source) => source.enabled).length + '/' + rows.length + ' 启用'),
-              ),
-              rows.map((source) => h('div', { key: source.id, className: 'mr-row', style: { opacity: source.enabled ? 1 : 0.55 } },
-                h('input', { type: 'checkbox', checked: Boolean(source.enabled), onChange: () => toggleSource(source), title: '启用/停用' }),
-                h('div', { className: 'mr-row-main' },
-                  h('div', { className: 'mr-row-title', style: { cursor: 'default' } }, source.name),
-                  h('div', { className: 'mr-row-meta' },
-                    h('span', { className: 'mr-tag' }, source.kind),
-                    h('span', null, source.lastStatus === 'ok' ? '上次 +' + source.lastCount : source.lastStatus === 'error' ? '失败' : source.lastStatus === 'empty' ? '无更新' : '待运行'),
-                    h('span', null, '上次 ' + relTime(source.lastRun)),
-                    source.lastError ? h('span', { style: { color: '#b45309' }, title: source.lastError }, source.lastError.slice(0, 60)) : null,
-                    source.note ? h('span', null, source.note) : null,
-                  ),
-                ),
-                h('button', { className: 'mr-btn mini', onClick: () => testSource(source) }, '测试'),
-                h('button', { className: 'mr-btn mini danger', onClick: () => deleteSource(source) }, '删除'),
-              )),
-            )
-          }),
-        )
-      }
-
-      /* ---------- 视图：运营分析 ---------- */
-
-      const renderAnalytics = () => {
-        const published = state.drafts.filter((draft) => draft.status === 'published')
-        const metricOf = (draft) => state.metrics.find((row) => row.draftId === draft.id) || { reads: 0, likes: 0, shares: 0, saves: 0 }
-        const maxReads = Math.max(1, ...published.map((draft) => metricOf(draft).reads || 0))
-        const totalReads = published.reduce((sum, draft) => sum + (metricOf(draft).reads || 0), 0)
-        const totalLikes = published.reduce((sum, draft) => sum + (metricOf(draft).likes || 0), 0)
-        return h('div', null,
-          h('div', { className: 'mr-card' },
-            h('h4', null, '运营概览'),
-            h('div', { className: 'mr-funnel' },
-              [['已发布', published.length], ['总阅读', totalReads], ['总点赞', totalLikes], ['采集轮次', state.history.length]].map(([label, value]) =>
-                h('div', { key: label, className: 'mr-step' }, h('b', null, value), h('span', null, label))),
-            ),
-            h('h4', { style: { marginTop: 12 } }, '最近采集'),
-            (state.history || []).slice(0, 8).map((row, index) => h('div', { key: index, className: 'mr-kv' },
-              h('span', null, fmtTime(row.at)),
-              h('span', null, '+' + row.added + ' 条 · ' + row.sources + ' 源 · ' + row.errors + ' 失败'),
-            )),
-          ),
-          published.length === 0
-            ? h('div', { className: 'mr-empty' }, '还没有已发布文章。发布后在这里回填阅读量，用来校准选题权重。')
-            : published.map((draft) => {
-              const metric = metricOf(draft)
-              return h('div', { key: draft.id, className: 'mr-card' },
-                h('h4', null, draft.title),
-                h('div', { className: 'mr-metric', style: { marginBottom: 8 } },
-                  h('span', null, '阅读'),
-                  h('div', { className: 'mr-bar' }, h('i', { style: { width: Math.round(((metric.reads || 0) / maxReads) * 100) + '%' } })),
-                  h('b', { style: { width: 44 } }, metric.reads || 0),
-                ),
-                h('div', { className: 'mr-grid2' },
-                  h('input', { className: 'mr-input', type: 'number', placeholder: '阅读量', value: metric.reads || '', onChange: (event) => saveMetrics(draft, { reads: Number(event.target.value) }) }),
-                  h('input', { className: 'mr-input', type: 'number', placeholder: '点赞', value: metric.likes || '', onChange: (event) => saveMetrics(draft, { likes: Number(event.target.value) }) }),
-                  h('input', { className: 'mr-input', type: 'number', placeholder: '分享', value: metric.shares || '', onChange: (event) => saveMetrics(draft, { shares: Number(event.target.value) }) }),
-                  h('input', { className: 'mr-input', type: 'number', placeholder: '收藏', value: metric.saves || '', onChange: (event) => saveMetrics(draft, { saves: Number(event.target.value) }) }),
-                ),
-              )
-            }),
         )
       }
 
       const views = {
-        feed: renderFeed,
-        topics: renderTopics,
-        research: renderResearch,
-        write: renderWrite,
-        drafts: renderDrafts,
-        review: renderReview,
-        radar: renderRadar,
-        sources: renderSources,
-        analytics: renderAnalytics,
+        discover: renderDiscover,
+        articles: () => (draftId && articleOf(draftId) ? renderArticleWorkspace(articleOf(draftId)) : renderArticles()),
+        settings: renderSettings,
       }
 
       return h('div', { className: 'mr-root' },
         h(StyleTag),
         h('aside', { className: 'mr-rail' },
-          h('div', { className: 'mr-logo' }, h(MarkIcon, { size: 20, color: '#059669' })),
-          h('div', { className: 'mr-nav' },
+          h('div', { className: 'mr-logo', title: 'MedTech Radar' }, h(MarkIcon, { size: 20, color: '#059669' })),
+          h('nav', { className: 'mr-nav', 'aria-label': '工作台导航' },
             navItems.map(([id, label, badge]) => h('button', {
-              key: id, 'data-on': String(view === id), onClick: () => setView(id),
-            }, label, badge ? h('span', { className: 'mr-badge' }, badge > 99 ? '99+' : badge) : null)),
+              key: id, type: 'button', className: 'mr-navbtn',
+              'data-on': String(view === id),
+              'aria-current': view === id ? 'page' : undefined,
+              title: label,
+              onClick: () => goto(id),
+            },
+              h('span', { className: 'mr-navicon' }, h(NavIcon, { name: id })),
+              h('span', { className: 'mr-navlabel' }, label),
+              badge ? h('span', { className: 'mr-badge' }, badge > 99 ? '99+' : badge) : null,
+            )),
           ),
-          h('div', { className: 'mr-rail-foot' }, 'MedTech Radar', h('br'), '本地数据'),
+          h('div', { className: 'mr-rail-foot' }, '本地数据'),
         ),
         h('div', { className: 'mr-main' },
-          h('div', { className: 'mr-top' },
+          h('header', { className: 'mr-top' },
             h('div', { className: 'mr-brand' },
               h('b', null, 'MedTech Radar'),
               h('span', null, '医疗 · AI · 科技资讯工作台'),
             ),
-            h('div', { className: 'mr-stats' },
-              h('div', { className: 'mr-stat' }, h('b', null, stats.sources), h('span', null, '监控信源')),
-              h('div', { className: 'mr-stat' }, h('b', null, stats.todayItems), h('span', null, '今日素材')),
-              h('div', { className: 'mr-stat' }, h('b', null, stats.selected || stats.candidates), h('span', null, '优质选题')),
-              h('div', { className: 'mr-stat' }, h('b', null, stats.drafts), h('span', null, '待审文章')),
-            ),
             h('div', { className: 'mr-spacer' }),
             busy ? h('span', { className: 'mr-busy' }, h('span', { className: 'mr-dot' }), busy + '…') : null,
-            h('button', { className: 'mr-btn', onClick: load, disabled: Boolean(busy) }, '刷新'),
-            h('button', { className: 'mr-btn primary', onClick: collect, disabled: Boolean(busy) }, '立即采集'),
+            h('button', { className: 'mr-btn', type: 'button', onClick: load, disabled: Boolean(busy) }, '刷新'),
           ),
-          error ? h('div', { className: 'mr-error', style: { margin: '10px 20px 0' } }, error) : null,
-          h('div', { className: 'mr-view' }, (views[view] || renderFeed)()),
+          error ? h('div', { style: { padding: 'var(--mr-s3) var(--mr-s4) 0' } }, h('div', { className: 'mr-error' }, error)) : null,
+          h('div', { className: 'mr-view' }, (views[view] || views.discover)()),
         ),
-        toast ? h('div', { className: 'mr-toast' }, toast) : null,
+        toast ? h('div', { className: 'mr-toast', role: 'status', 'aria-live': 'polite' }, toast) : null,
       )
     }
 
@@ -3208,29 +3611,90 @@ window.__ModuleLoader__.load({
       return h(MarkIcon, { size: size - 2, color: props && props.active ? '#059669' : 'currentColor' })
     }
 
+    /* ---------- 右侧栏 tab 注册 ---------- */
+
+    /** Tab type id：注册表身份，也是正文/标题槽的 key。 */
+    const TAB_TYPE_ID = 'dsh-medtech-radar:panel'
+    /** The kind a guide row opens and `openTab` addresses. */
+    const TAB_KIND = 'medtech-radar'
+    /** 注册结果，供上报/测试观察。 */
+    const tabState = { registered: false, error: null }
+
+    /** The tab's chip title in the right sidebar's strip. */
+    function MedTechTabTitle() {
+      return h('span', { style: { whiteSpace: 'nowrap' } }, PANEL_LABEL)
+    }
+
+    /**
+     * Register the workbench as a native right-sidebar tab type with a guide row.
+     *
+     * ORDERING (same as the reference right-sidebar plugins): the native seat
+     * declares `sidebar.right.pane.tab` BEFORE it provides `sidebarRightTabs`, so
+     * waiting on the SERVICE through `ctx.inject` is what makes the registration
+     * land — the body re-runs whenever the service appears or is replaced.
+     */
+    function registerRightSidebarTab(ctx) {
+      return ctx.inject(['sidebarRightTabs'], (scoped) => {
+        const tabs = scoped.get('sidebarRightTabs')
+        if (tabs === undefined || tabs === null) return undefined
+
+        const disposers = []
+        const release = () => {
+          for (const dispose of disposers.reverse()) {
+            try {
+              dispose()
+            } catch {
+              // Already released.
+            }
+          }
+          tabState.registered = false
+        }
+
+        try {
+          disposers.push(
+            tabs.register({
+              id: TAB_TYPE_ID,
+              kind: TAB_KIND,
+              title: () => PANEL_LABEL,
+              guide: [
+                {
+                  id: TAB_KIND,
+                  order: 30,
+                  title: () => PANEL_LABEL,
+                  description: () => '医疗 · AI · 科技资讯工作台',
+                  icon: (iconProps) => h(MarkIcon, { size: (iconProps && iconProps.size) || 16, color: iconProps && iconProps.active ? '#059669' : 'currentColor' }),
+                },
+              ],
+            }),
+          )
+          disposers.push(
+            ctx.slots.inject('sidebar.right.pane.tab', () =>
+              ctx.slots.register({ name: 'sidebar.right.pane.tab', key: TAB_TYPE_ID }, Panel)),
+          )
+          disposers.push(
+            ctx.slots.inject('sidebar.right.pane.tab.title', () =>
+              ctx.slots.register({ name: 'sidebar.right.pane.tab.title', key: TAB_TYPE_ID }, MedTechTabTitle)),
+          )
+        } catch (error) {
+          release()
+          tabState.error = String((error && error.message) || error)
+          throw error
+        }
+        tabState.registered = true
+        tabState.error = null
+        return release
+      })
+    }
+
     return {
       inject: ['slots'],
       apply(ctx) {
-        const seat = (name, factory) => {
-          const run = () => {
-            if (ctx.slots && typeof ctx.slots.inject === 'function') return ctx.slots.inject(name, factory)
-            return factory()
-          }
-          try {
-            if (typeof ctx.effect === 'function') ctx.effect(run, 'medtech-radar: ' + name)
-            else run()
-          } catch (err) {
-            try {
-              console.warn('medtech-radar: 注册 ' + name + ' 失败', err)
-            } catch {
-              /* ignore */
-            }
-          }
+        const seat = registerRightSidebarTab(ctx)
+        if (seat && typeof ctx.effect === 'function') {
+          ctx.effect(() => () => {
+            if (seat && typeof seat.dispose === 'function') seat.dispose()
+          }, 'medtech-radar: right sidebar tab type')
         }
-        seat('sidebar.panellist', () =>
-          ctx.slots.register({ name: 'sidebar.panellist', id: PANEL_ID, order: 13, label: PANEL_LABEL }, PanelIcon),
-        )
-        seat('main', () => ctx.slots.register({ name: 'main', key: PANEL_ID }, Panel))
       },
       __test: {
         PANEL_ID,

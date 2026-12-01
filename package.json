@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-medtech-radar",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "MedTech Radar · 医疗×AI×科技公众号推文助手：信源采集 → 事件聚合 → 选题评分 → 深度调研 → 文章排版",

@@ -50,7 +50,7 @@ ln -s "$(pwd)/dsh-medtech-radar" ~/.dsh/profiles/desktop/node_modules/@local/dsh
 ### 一次完整的路径
 
 ```
-发现（精选）→「写这篇」→ 选栏目 → 同一页文章工作区
+发现（精选）→「写这篇」→ 选栏目 → POST /api/commission 派子 Agent（ctx.subagents.startActivation，delivery=caller）→ 子 Agent 写稿存盘 → 轮询 /api/commission 拿到 draftId → 同一页文章工作区
    ├─ 资料（折叠）：抓取/更新调研包，核对覆盖范围、结论、数据、局限
    ├─ 正文：Markdown 编辑 + 9 套主题实时预览（窄面板切「编辑 / 预览」）
    ├─ 检查：待处理问题优先列出，已通过项折叠

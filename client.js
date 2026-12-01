@@ -2435,7 +2435,8 @@ window.__ModuleLoader__.load({
        面板
        ============================================================ */
 
-    function App() {
+    function App(props) {
+      const sessionId = (props && props.sessionId) || ''
       const [state, setState] = useState(null)
       const [view, setView] = useState('discover')
       const [busy, setBusy] = useState('')
@@ -2456,7 +2457,6 @@ window.__ModuleLoader__.load({
       const [theme, setTheme] = useState('moyu-green')
       const [column, setColumn] = useState('medical-ai')
       const [author, setAuthor] = useState('')
-      const [pickTopic, setPickTopic] = useState('')
       const [sourceForm, setSourceForm] = useState({ open: false, name: '', url: '', kind: 'rss', category: 'research', query: '' })
       /* 本次 UI 改造新增的展示态（不参与业务） */
       const [showAllKeywords, setShowAllKeywords] = useState(false)
@@ -2468,6 +2468,8 @@ window.__ModuleLoader__.load({
       const [busySource, setBusySource] = useState('')
       const [openMenu, setOpenMenu] = useState('')
       const [metricEdit, setMetricEdit] = useState({})
+      const [commission, setCommission] = useState(null)
+      const [commissionText, setCommissionText] = useState('')
       /* 信息架构改版：三入口 + 文章内工作区 */
       const [discoverMode, setDiscoverMode] = useState('picked')
       const [showTrends, setShowTrends] = useState(false)
@@ -2611,21 +2613,31 @@ window.__ModuleLoader__.load({
       }
 
       /* 从「发现」发起：写这篇 —— 选题与栏目在此一次性设定 */
-      const startArticle = (item, columnId) => run('生成草稿', async () => {
-        /* 不再用入池线卡入口：没进选题池的素材，先按需建一条选题再写 */
-        let topic = state.topics.find((row) => row.itemId === item.id)
-        if (!topic) {
-          const created = await api('/topic', { action: 'create', itemId: item.id })
-          applyState(created.state)
-          topic = created.topic
-        }
+      /* 「写这篇」= 派一个子 Agent 去写，不再用模板拼稿。
+         委托文本只由 Host 的 buildCommissionPrompt 生成，客户端不再保留第二份副本。 */
+      const startArticle = (item, columnId) => run('派子 Agent 写作', async () => {
         const col = columnId || state.columns[0].id
-        const data = await api('/draft', { topicId: topic.id, column: col, theme: prefs.theme || 'moyu-green' })
-        applyState(data.state)
-        loadDraftIntoEditor(data.draft)
-        setView('articles')
-        setCreateFor('')
-        flash('初稿已生成。资料、正文、检查、确认都在这一页完成')
+        const column = state.columns.find((row) => row.id === col) || state.columns[0]
+        setCommissionText('')
+        try {
+          const data = await api('/commission', { itemId: item.id, column: col, sessionId })
+          applyState(data.state)
+          setCommission(data.commission)
+          setCommissionText(String(data.commission.prompt || ''))
+          setCreateFor('')
+          setView('articles')
+          flash('已派给子 Agent，正在按「' + column.name + '」写；完成后会自动出现在「我的文章」')
+        } catch (error) {
+          setCommission(null)
+          /* 派不出去时把同一份委托文本取回来，让人可以复制给 Agent 手动跑 */
+          try {
+            const fallback = await api('/commission/prompt?itemId=' + encodeURIComponent(item.id) + '&column=' + encodeURIComponent(col))
+            setCommissionText(String(fallback.prompt || ''))
+          } catch {
+            /* 取不到就只报错，不编文本 */
+          }
+          throw error
+        }
       })
 
       /* 提交「选题」人工确认：沿用现有 review submit 接口（决定权仍在人） */
@@ -2699,6 +2711,39 @@ window.__ModuleLoader__.load({
         setPrefs({ theme: saved.theme || 'moyu-green', author: typeof saved.author === 'string' ? saved.author : '' })
       }, [])
 
+      /* 子 Agent 写作进度：完成时刷新状态并打开它保存的草稿 */
+      useEffect(() => {
+        if (!commission || commission.status !== 'running') return undefined
+        let stopped = false
+        const tick = async () => {
+          try {
+            const data = await api('/commission?id=' + encodeURIComponent(commission.id))
+            if (stopped) return
+            setCommission(data.commission)
+            applyState(data.state)
+            if (data.commission.status !== 'running') {
+              if (data.commission.draftId) {
+                const draft = (data.state.drafts || []).find((row) => row.id === data.commission.draftId)
+                if (draft) {
+                  loadDraftIntoEditor(draft)
+                  setView('articles')
+                }
+              }
+              flash(data.commission.status === 'done'
+                ? '子 Agent 写完并保存了草稿'
+                : '子 Agent 结束但有问题：' + (data.commission.error || '未知原因'))
+            }
+          } catch {
+            /* 轮询失败就下一轮再试 */
+          }
+        }
+        const timer = setInterval(tick, 3000)
+        return () => {
+          stopped = true
+          clearInterval(timer)
+        }
+      }, [commission && commission.id, commission && commission.status])
+
       /* 记住偏好：只影响预览与导出，不触发正文重生成 */
       useEffect(() => {
         if (!prefsLoaded.current) return
@@ -2769,28 +2814,6 @@ window.__ModuleLoader__.load({
         setReportDetail(data.report)
       })
 
-      const firstTopic = () =>
-        (state.topics.find((row) => row.status === 'selected') ||
-          state.topics.find((row) => row.status === 'writing') ||
-          state.topics.find((row) => row.status === 'candidate') ||
-          {}).id || ''
-
-      const generateDraft = (topicId) => run('生成草稿', async () => {
-        const target = topicId || pickTopic || firstTopic()
-        if (!target) throw new Error('还没有选题：先去「资讯」挑素材，或点右上角「立即采集」')
-        const data = await api('/draft', { topicId: target, column, theme })
-        applyState(data.state)
-        setDraftId(data.draft.id)
-        setAiTells(null)
-        setMarkdown(data.draft.markdown)
-        setDraftTitle(data.draft.title)
-        setTheme(data.draft.theme)
-        setColumn(data.draft.column)
-        setWritePane('edit')
-        markSaved({ title: data.draft.title, markdown: data.draft.markdown, theme: data.draft.theme, column: data.draft.column })
-        setView('articles')
-        flash('初稿已生成并送审：请在「审查」里确认，通过前不能发布')
-      })
 
       const openDraft = (draft) => guardLeave(() => {
         setAiTells(null)
@@ -2841,6 +2864,16 @@ window.__ModuleLoader__.load({
         applyState(data.state)
         flash('运营数据已记录')
       })
+
+      const copyCommission = async () => {
+        if (!commissionText) return
+        try {
+          await navigator.clipboard.writeText(commissionText)
+          flash('写作委托已复制，可直接贴给 Agent')
+        } catch {
+          flash('复制失败，请手动选择文本')
+        }
+      }
 
       const copyPrompt = async () => {
         if (!reportDetail) return
@@ -3214,8 +3247,19 @@ window.__ModuleLoader__.load({
               h('div', { style: { display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' } },
                 h('button', {
                   className: 'mr-btn mini', type: 'button',
-                  onClick: () => h('span', null) && window.alert && window.alert('重新生成会覆盖当前正文，请先保存或复制需要保留的内容。'),
-                }, '重新生成（会覆盖正文）')),
+                  onClick: () => {
+                    const owner = state.topics.find((row) => row.id === draft.topicId)
+                    const item = owner ? state.items.find((row) => row.id === owner.itemId) : null
+                    if (!item) {
+                      flash('找不到这条素材，无法重新委托')
+                      return
+                    }
+                    const ok = typeof window === 'undefined' || typeof window.confirm !== 'function'
+                      ? true
+                      : window.confirm('会让子 Agent 另写一版并保存为新草稿，当前正文不会被覆盖。继续？')
+                    if (ok) startArticle(item, draft.column)
+                  },
+                }, '交给 Agent 另写一版')),
             )
             : null,
           artPanel === 'history'
@@ -3585,7 +3629,41 @@ window.__ModuleLoader__.load({
             busy ? h('span', { className: 'mr-busy' }, h('span', { className: 'mr-dot' }), busy + '…') : null,
             h('button', { className: 'mr-btn', type: 'button', onClick: load, disabled: Boolean(busy) }, '刷新'),
           ),
-          error ? h('div', { style: { padding: 'var(--mr-s3) var(--mr-s4) 0' } }, h('div', { className: 'mr-error' }, error)) : null,
+          error
+            ? h('div', { style: { padding: 'var(--mr-s3) var(--mr-s4) 0' } },
+              h('div', { className: 'mr-error', style: { margin: 0, alignItems: 'center' } },
+                h('span', { style: { flex: 1, minWidth: 0 } }, error),
+                commissionText
+                  ? h('button', { className: 'mr-btn mini', type: 'button', onClick: copyCommission }, '复制写作委托')
+                  : null,
+              ))
+            : null,
+          commission
+            ? h('div', { style: { padding: 'var(--mr-s3) var(--mr-s4) 0' } },
+              h('div', { className: 'mr-card', style: { margin: 0, padding: '10px 12px' } },
+                h('div', { className: 'mr-h', style: { margin: 0 } },
+                  h('h4', { style: { margin: 0 } },
+                    commission.status === 'running' ? '子 Agent 正在写…' : commission.status === 'done' ? '子 Agent 已写完' : '子 Agent 出错'),
+                  h('span', { className: 'mr-note' }, commission.status === 'running' ? '完成后会自动打开草稿，可以先去做别的' : ''),
+                  h('span', { className: 'mr-spacer' }),
+                  commission.status === 'failed'
+                    ? h('button', { className: 'mr-btn mini', type: 'button', onClick: copyCommission }, '复制写作委托')
+                    : null,
+                  commission.status !== 'running'
+                    ? h('button', { className: 'mr-btn mini', type: 'button', onClick: () => setCommission(null) }, '关闭')
+                    : null,
+                ),
+                commission.status === 'failed'
+                  ? h('div', { className: 'mr-note', style: { color: 'var(--mr-danger)', marginTop: 4 } }, commission.error || '子 Agent 没有正常结束。')
+                  : null,
+                commission.status === 'done' && commission.note
+                  ? h('div', { className: 'mr-note', style: { marginTop: 4 } }, commission.note)
+                  : null,
+                commission.status === 'done' && !commission.draftId
+                  ? h('div', { className: 'mr-note', style: { color: 'var(--mr-warn)', marginTop: 4 } }, '子 Agent 结束了，但没有保存草稿。')
+                  : null,
+              ))
+            : null,
           h('div', { className: 'mr-view' }, (views[view] || views.discover)()),
         ),
         toast ? h('div', { className: 'mr-toast', role: 'status', 'aria-live': 'polite' }, toast) : null,
@@ -3625,8 +3703,23 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function Panel() {
-      return h(PanelBoundary, null, h(App))
+    /* 面板是 session 作用域的：从 slot props 里尽量取到当前会话 id，交给 Host 派子 Agent */
+    const sessionIdOf = (props) => {
+      const bag = props || {}
+      const candidates = [
+        bag.session && bag.session.id,
+        bag.sessionId,
+        bag.standard && bag.standard.session && bag.standard.session.id,
+        bag.standard && bag.standard.sessionId,
+        bag.hooks && bag.hooks.tabInfo && bag.hooks.tabInfo.sessionId,
+        bag.tabInfo && bag.tabInfo.sessionId,
+      ]
+      const found = candidates.find((value) => typeof value === 'string' && value.length > 0)
+      return found || ''
+    }
+
+    function Panel(props) {
+      return h(PanelBoundary, null, h(App, { sessionId: sessionIdOf(props) }))
     }
 
     function PanelIcon(props) {

@@ -3,7 +3,7 @@
  * 联网部分（og:image / Europe PMC / Commons）靠 medtech_fetch_images 手动验证。
  */
 import assert from 'node:assert/strict'
-import { imageSearchQueries, licenseAllowed, cleanImageUrl, resolveItemImage, titleMatchesQuery, insertImageBlock, countImages } from '../lib/images.js'
+import { imageSearchQueries, licenseAllowed, cleanImageUrl, resolveItemImage, titleMatchesQuery, candidateMatchesQuery, inspectImageUrl, insertImageBlock, countImages } from '../lib/images.js'
 
 let pass = 0
 const ok = (name) => {
@@ -87,5 +87,33 @@ ok('position=end 插到文末')
 const noImage = insertImageBlock(base, { image: '' })
 assert.equal(noImage.inserted, false)
 ok('空地址不插入')
+
+// 7. Openverse 相关性：标题/标签里没有检索词就不能用
+const ovCases = [
+  // 实测翻车案例：搜 radiotherapy 命中颈动脉体瘤的病理切片（标题里还真有 radiotherapy）
+  [{ title: "Figure 3 from 'Bilateral Carotid Paraganglioma: Surgery and Radiotherapy'", tags: 'carotid radiotherapy tumor' }, 'radiotherapy', false],
+  [{ title: 'Radiotherapy treatment room', tags: '' }, 'radiotherapy', true],
+  // 标题是文件名、但标签对得上：仍然可用
+  [{ title: 'DSC_0001', tags: 'radiotherapy linear accelerator' }, 'radiotherapy', true],
+  // 只共享一个词（learning），另一个（machine）没有 → 不算命中
+  [{ title: 'Learning to lift 121814-A-TU438-001.jpg', tags: '' }, 'machine learning patient', false],
+  [{ title: 'Sleep hypnogram', tags: 'sleep stages' }, 'sleep', true],
+  // 新闻式长标题：这张图只是被报道顺带带上，不算命中
+  [{ title: 'Judge defers decision on Neon Roberts radiotherapy case until 18 December', tags: 'radiotherapy court' }, 'radiotherapy', false],
+]
+for (const [candidate, query, expected] of ovCases) {
+  assert.equal(candidateMatchesQuery(candidate, query), expected, query + ' vs ' + candidate.title)
+}
+ok('Openverse 相关性过滤（挡掉跑题图）')
+
+// 8. 地址体检：非 http(s) 不发请求直接拒，且带原因
+const badUrl = await inspectImageUrl('not-a-url')
+assert.equal(badUrl.ok, false)
+assert.match(badUrl.reason, /http/)
+ok('非 http(s) 地址直接拒并说明原因')
+
+const fileUrl = await inspectImageUrl('file:///tmp/a.jpg')
+assert.equal(fileUrl.ok, false)
+ok('file:// 不走网络，直接判不可用')
 
 console.log('\nALL IMAGE CHECKS PASSED (' + pass + ')')
